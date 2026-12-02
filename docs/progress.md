@@ -64,3 +64,53 @@ None.
 ### Next assignment
 
 Phase 2 — Literature Review, Assignment 1: OQ-001 simulator decision study (custom simulator vs. extending CybORG / CyberBattleSim). Deliverable: `docs/literature/oq-001-simulator-decision.md`.
+
+---
+
+## 2026-12-02 — Session 2
+
+**Phase:** 2 (Literature Review)
+
+### Assignment
+
+OQ-001 Part 1: first-pass comparison of CybORG, CyberBattleSim and a custom simulator (60–90 minute time box).
+
+### Completed work
+
+- Wrote `docs/literature/oq-001-simulator-decision.md` (Part 1 of 2), approved after two review rounds:
+  - Structured entry for the CybORG paper (Standen et al., 2021) with all CLAUDE.md §6 fields.
+  - Short entry for CyberBattleSim (repository and blog; MIT license; latest default-branch commit 2026-08-25).
+  - Answers to eight guiding questions, using CAGE 4 documentation as evidence of current CybORG behavior.
+  - Preliminary 3×6 comparison matrix (Custom / CybORG / CyberBattleSim).
+  - Preliminary view (not a decision) and three open questions for Part 2.
+
+### Tests and results
+
+None. Research-only session.
+
+### Findings (preliminary)
+
+- CyberBattleSim trains attacker agents only; its defender is rule-based and stochastic.
+- The 2021 CybORG paper trains only a red agent; blue-agent training was future work (§7).
+- CAGE 4 provides trainable blue agents, but uses a fixed multi-zone enterprise layout and a `BlueFlatWrapper` with fixed-size vectors (maximum 16 hosts per zone).
+- Extending CAGE 4 would conflict with FR-014/028 (zone-level traffic blocking vs. per-node isolation), FR-053/068 (multi-step action durations), FR-059–061 (path/star families) and FR-065–066 (evaluation on unseen sizes and families).
+
+### Technical decisions
+
+- None final. The OQ-001 build-vs-extend decision is deferred to Part 2.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Every factual claim must be verified against the primary source. The first draft contained a failure breakdown not present in the paper; derived numbers must be labelled as derived.
+- Separate cited facts from interpretation in research notes.
+- Sim-to-real transfer (simulator → emulator) is a different problem from generalization across topologies.
+- Fixed-size flattened observations limit evaluation on unseen network sizes; graph inputs do not have that limit.
+- Simulator observation artefacts can cause overfitting (CybORG §5.2), the same class of shortcut that FR-073 guards against.
+
+### Next assignment
+
+OQ-001 Part 2: YAWNING-TITAN, the Vyas et al. (2023) and Palmer et al. (2023) surveys, and the final build-vs-extend decision.
