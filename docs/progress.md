@@ -108,9 +108,69 @@ None.
 - Every factual claim must be verified against the primary source. The first draft contained a failure breakdown not present in the paper; derived numbers must be labelled as derived.
 - Separate cited facts from interpretation in research notes.
 - Sim-to-real transfer (simulator → emulator) is a different problem from generalization across topologies.
-- Fixed-size flattened observations limit evaluation on unseen network sizes; graph inputs do not have that limit.
+- Fixed-size flattened observations limit evaluation on unseen network sizes. Graph inputs remove the fixed input size, but a fixed-size action layer can bring the limit back. (Corrected in Session 3; the original line overstated what graph inputs solve.)
 - Simulator observation artefacts can cause overfitting (CybORG §5.2), the same class of shortcut that FR-073 guards against.
 
 ### Next assignment
 
 OQ-001 Part 2: YAWNING-TITAN, the Vyas et al. (2023) and Palmer et al. (2023) surveys, and the final build-vs-extend decision.
+
+---
+
+## 2026-12-02 — Session 3
+
+**Phase:** 2 (Literature Review)
+
+### Assignment
+
+OQ-001 Part 2: compare build and extend options, and recommend a direction.
+
+### Completed work
+
+- Completed Part 2 of `docs/literature/oq-001-simulator-decision.md`; recommendation approved after several review rounds:
+  - Five must-have criteria, three ranking criteria, an assessment scale and an effort rule.
+  - Source entries for YAWNING-TITAN, Vyas et al. (2023), Palmer et al. (2023), PrimAITE and NASimEmu, plus a CyberBattleSim defender clarification.
+  - Answers to six guiding questions.
+  - Must-have matrix, effort estimates and ranking for seven options.
+  - Feasibility gates and stopping rules, written before any testing.
+
+### Tests and results
+
+None. Findings come from reading papers and static source inspection. No simulator was installed or run.
+
+### Findings
+
+- YAWNING-TITAN's flat observation grows with N² when adjacency is enabled, and its action count grows with network size.
+- Its optional Feather-G wrapper has an adjacency-cache comparison defect (static inspection, not run). Aegis would not use that wrapper.
+- It requires Python `>=3.8, <3.11` and pins NetworkX 2.5.1; Aegis uses Python 3.12.3 and NetworkX 3.7.
+- PrimAITE declares Python `>=3.9, <3.13` but pins NetworkX 3.1. Installation is untested.
+- The inspected CyberBattleSim source has no native defender-training interface. Palmer et al. credit Kunz et al. (2022) with adding one.
+
+### Technical decisions
+
+- Investigate YAWNING-TITAN first. This is an order of investigation, not a final selection. **OQ-001 remains open.**
+- Gate A (3 hours): install in an isolated environment outside the repository and complete one seeded episode.
+- Gate B (9 hours, only if Gate A passes): four functional checks.
+- If either gate fails: up to 6 hours on PrimAITE, then Custom. No unplanned port.
+- If both gates pass and effort ranges still overlap, prefer YAWNING-TITAN over Custom on R1 and R3, provided all must-haves are satisfied and maintenance risks remain acceptable.
+
+### Limitations
+
+- Criteria wording and the effort exclusion rule changed after reading began; the changes are logged in §7.
+- Effort ranges are planning estimates. YAWNING-TITAN's 12–18 hour compatibility allowance is a placeholder to replace after Gate A.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Commit evaluation criteria before reading sources.
+- Check Python and dependency constraints before estimating integration effort.
+- An estimate set equal to the gap it is compared against is not independent evidence.
+- A variable-size policy needs a size-independent observation encoder and action interface; neither proves generalization.
+- Reseeding identically on every reset can reduce training diversity.
+
+### Next assignment
+
+OQ-001 Gate A: YAWNING-TITAN installation and one seeded episode, outside the repository, 3-hour limit.
