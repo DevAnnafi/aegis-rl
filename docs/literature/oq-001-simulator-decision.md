@@ -199,6 +199,8 @@ Custom must not receive favourable assessments solely because its implementation
 - 2026-12-02: Clarified that unused optional components should not contribute repair costs to an implementation estimate.
 - 2026-12-02: Revised the engineering-effort exclusion rule from "exceeds Custom's estimate" to requiring the candidate's estimated range to lie entirely above Custom's estimated range, subject to consideration of R1 and R3. This substantive decision-rule change occurred after reviewing source material.
 
+- 2026-12-03: §14 refines §11’s six-hour fallback into two-hour and four-hour sub-limits and a two-change cap. Recorded before PrimAITE testing.
+
 No must-have or ranking criterion was intentionally added or removed.
 
 However, the post-reading wording changes and modification of the exclusion rule are acknowledged as methodological limitations.
@@ -282,9 +284,9 @@ The revised engineering estimate includes a provisional compatibility allowance 
 
 The additional 12–18 hour allowance is a placeholder equal to the previous estimated effort gap between YAWNING-TITAN and Custom, not an independent estimate of compatibility work.
 
-It must be replaced with a task-based estimate after Gate A.
+Gate A failed before a task-based estimate could be established. The placeholder remains historical and is not used to justify further YAWNING-TITAN work.
 
-No installation or runtime compatibility testing has been performed.
+Gate A installation testing failed; runtime compatibility was not tested. See §13.
 
 #### Implications for research comparability
 
@@ -1483,7 +1485,7 @@ However, reduced simulation-core development does not necessarily produce lower 
 
 The revised comparison must account for this additional work before selecting a simulator.
 
-The additional compatibility allowance is provisional and must be replaced with a task-based estimate informed by Gate A.
+The additional compatibility allowance remains provisional; Gate A failed before a task-based estimate could be established.
 
 ## 10. Results
 
@@ -1785,7 +1787,7 @@ The previous effort gap is not evidence of the actual cost of resolving dependen
 
 This allowance may eliminate YAWNING-TITAN's estimated engineering advantage over Custom.
 
-The placeholder must be replaced with a task-based estimate informed by Gate A findings before making a final simulator selection.
+The placeholder would require a task-based estimate if YAWNING-TITAN remained a candidate. Gate A failed, so replacement is not applicable.
 
 Relevant compatibility tasks include:
 
@@ -1841,7 +1843,7 @@ It does not establish that both approaches require identical engineering effort.
 
 The additional compatibility work may eliminate YAWNING-TITAN's previously estimated advantage over Custom.
 
-Gate A must provide evidence for replacing the placeholder with an independent task-based estimate.
+Gate A was intended to inform an independent task-based estimate, but failed before sufficient evidence was obtained.
 
 If Gate A fails, the project should follow the stopping rule rather than expanding the compatibility allowance to justify an unplanned port.
 
@@ -1931,7 +1933,7 @@ This is a recommendation about the order of feasibility investigation rather tha
 
 **Recommendation:**
 
-Investigate YAWNING-TITAN first. Its existing defensive mechanisms reduce simulation-core development, but legacy dependency work may eliminate its engineering advantage over Custom. The compatibility allowance is a placeholder requiring a task-based estimate after Gate A.
+Investigate YAWNING-TITAN first. Its existing defensive mechanisms reduce simulation-core development, but legacy dependency work may eliminate its engineering advantage over Custom. The compatibility allowance was a placeholder; Gate A failed before a task-based estimate could be established. See §13.
 
 **Strongest counterargument:**
 
@@ -2004,6 +2006,178 @@ No functional or non-functional requirements are changed by this provisional dec
 The original requirements specification remains authoritative.
 
 Any resulting requirement changes must be documented and approved separately before modifying docs/requirements.md.
+
+## 13. Feasibility Results
+
+### 13.1 YAWNING-TITAN — Gate A
+
+- Evaluation date: 2026-12-03
+- Repository commit: db25f45309dd37f61c157283fa459151a2afa465
+- Package version evaluated: 2.0.1
+- Python version: 3.10.22
+- Installer: uv 0.13.10
+- Time limit: 180 minutes
+- Elapsed time: 28 minutes
+- Dependency changes permitted: 2
+- Dependency changes used: 2
+- Simulator source modifications: None
+- Result: Fail
+
+The installation encountered three successive packaging compatibility
+failures associated with Gym 0.21.0.
+
+| Attempt | Failure stage | Outcome |
+|---|---|---|
+| Original installation | setuptools requirement validation | Failed |
+| setuptools==66 | Wheel metadata generation | Failed |
+| wheel==0.38.4 | uv dependency resolution | Failed |
+
+The underlying defect was Gym 0.21.0's malformed dependency
+requirement, `opencv-python>=3.`.
+
+The two permitted build dependency constraints allowed installation
+to progress through earlier failure stages. However, uv rejected
+the resulting package metadata during dependency resolution.
+
+An older pip version was identified as a potential workaround but
+was not tested because it would exceed the predefined
+dependency-change budget.
+
+The original acceptance rule was preserved without modification.
+
+### 13.2 Implications for Engineering Cost
+
+The Gate A result provides empirical evidence supporting the
+dependency and maintenance concerns identified in Section 10.2.
+
+The observed failures occurred before YAWNING-TITAN's simulator
+code could execute. Consequently, no conclusions can be drawn
+about its runtime behavior, functional suitability, or
+reinforcement learning performance.
+
+Projects depending on legacy Gym releases may encounter recurring
+compatibility costs as packaging and installation tools evolve.
+
+The observed 28 minutes represent the cost of the bounded
+installation attempt, not an estimate of the total effort
+required to resolve the compatibility issues.
+
+The provisional dependency-cost estimate in Section 10.2 remains
+unverified. However, the observed failures support retaining
+dependency compatibility as a material engineering risk.
+
+### 13.3 Decision
+
+YAWNING-TITAN failed Gate A under the predefined acceptance
+criteria. Gate B will not be conducted.
+
+This result does not establish that YAWNING-TITAN is impossible
+to install. It establishes that installation was unsuccessful
+under the tested environment and predefined constraints.
+
+The next candidate is PrimAITE, subject to the six-hour fallback
+evaluation defined in Section 11.
+
+OQ-001 remains open pending the fallback evaluation.
+
+### 13.4 Supporting Evidence
+
+- [Gate A evaluation log](feasibility/gate-a-log.md)
+
+---
+
+## 14. PrimAITE Fallback Acceptance Rule
+
+Status: Approved 2026-12-03, before testing.
+
+### 14.1 Evaluation Constraints
+
+- Total time limit: 360 minutes (6 hours).
+- Maximum dependency or build-tool pin changes: 2.
+- Simulator source modifications: Prohibited.
+- Environment: Isolated Python 3.11 virtual environment.
+- Installation scope: Base PrimAITE package only; exclude the `rl` extra and its Ray, TensorFlow and Stable-Baselines3 dependencies.
+- All dependency changes must be documented and applied externally.
+
+The dependency-change budget applies to the entire fallback
+evaluation, including installation and functional testing.
+
+### 14.2 Installation Phase
+
+Maximum duration: 120 minutes.
+
+The installation phase passes only if:
+
+1. PrimAITE installs successfully in an isolated environment.
+2. At least one seeded episode completes successfully.
+3. No simulator source files are modified.
+4. No more than two dependency or build-tool pin changes are used.
+5. All conditions are satisfied within 120 minutes.
+
+Failure to satisfy these conditions terminates the fallback
+evaluation.
+
+### 14.3 Functional Evaluation Phase
+
+Maximum duration: 240 minutes.
+
+The functional evaluation begins only after the installation
+phase passes.
+
+| Check | Passes if |
+|---|---|
+| 1. Structures and sizes | Episodes complete on at least two distinct topologies with different node counts, using generated configurations. |
+| 2. Graph information | Every observation field and info key in the tested configurations is listed, and node features and an edge list are constructed using authorized fields only. |
+| 3. Action mapping | Each supported node-targeted action maps to the correct valid PrimAITE action index on both network sizes, demonstrated on paper or in a short script. |
+| 4. Seeding | Repeated episodes with the same seed, configuration and fixed action sequence produce identical observation, reward and termination traces; a subsequent reset without a seed produces a different trace in a stochastic scenario. |
+
+Check 2 is a preliminary exposure assessment, including the agent-action information identified in §9. It must identify unauthorized fields and how to exclude them from policy inputs. A full leakage audit is deferred to integration.
+
+Each functional check must be supported by documented evidence.
+
+Failure to satisfy any required functional check within the
+allocated time terminates the fallback evaluation.
+
+Unused installation time does not extend the functional
+evaluation sub-limit.
+
+### 14.4 Python Version Selection
+
+Python 3.11 will be used in an isolated environment.
+
+PrimAITE declares compatibility with Python versions below 3.13,
+but its published classifiers extend only through Python 3.11.
+
+Python 3.11 is selected to reduce avoidable compatibility risk
+during the initial feasibility evaluation.
+
+The classifiers indicate advertised support but do not
+independently establish that every dependency was tested
+on Python 3.11.
+
+Compatibility with Aegis's Python 3.12 environment remains
+a separate engineering consideration.
+
+### 14.5 Stopping Rule
+
+No acceptance criteria, dependency-change limits, or time limits
+will be relaxed after observing evaluation results.
+
+Any additional dependency change beyond the permitted budget
+constitutes failure.
+
+If PrimAITE passes both phases, it becomes the provisional selection. Revise its engineering estimates using the observed findings and compare them with Custom under §§7, 10 and 11. Prefer PrimAITE if its revised range lies entirely below Custom’s, or if the ranges overlap and its stronger R1/R3 ratings, satisfied must-haves and acceptable maintenance risks support selection. Reconsider Custom if PrimAITE requires a core rewrite or its revised range lies entirely above Custom’s. A feasibility pass does not itself resolve OQ-001.
+
+If PrimAITE fails either phase, proceed with the custom
+simulator approach as specified in Section 11.
+
+### 14.6 Evaluation Status
+
+- Installation phase: Not started.
+- Functional evaluation phase: Not started.
+- Dependency changes used: 0/2.
+- Result: Pending.
+- OQ-001: Open.
 
 ---
 
@@ -2117,22 +2291,24 @@ Any resulting requirement changes must be documented and approved separately bef
 - [x] Affected requirements and open questions identified.
 - [x] FR-046 and OQ-003 definitions checked through technical reviewer verification.
 - [x] Recommendation approved by technical reviewer, subject to final documentation corrections.
-- [ ] Final documentation corrections verified on disk.
-- [ ] Permission granted to commit the OQ-001 note and progress log.
-- [ ] Session 3 progress entry recorded.
-- [ ] Session 2 graph input and action-size wording corrected.
-- [ ] OQ-001 Part 2 committed before feasibility testing.
-- [ ] Commit pushed to origin main.
+- [x] Final documentation corrections verified on disk.
+- [x] Permission granted to commit the OQ-001 note and progress log.
+- [x] Session 3 progress entry recorded.
+- [x] Session 2 graph input and action-size wording corrected.
+- [x] OQ-001 Part 2 committed before feasibility testing.
+- [x] Commit pushed to origin main.
 
 ### Feasibility investigation
 
-- [ ] Gate A assignment authorized.
-- [ ] Gate A completed within three engineering hours.
-- [ ] Gate A findings recorded.
-- [ ] Compatibility placeholder replaced with a task-based estimate informed by Gate A.
-- [ ] Gate B completed within nine engineering hours, conditional on Gate A passing.
-- [ ] Gate B findings recorded.
+- [x] Gate A assignment authorized.
+- [x] Gate A completed within three engineering hours.
+- [x] Gate A findings recorded.
+- Compatibility placeholder replacement: N/A — Gate A failed before a task-based estimate was possible.
+- Gate B execution: N/A — Gate A failed.
+- Gate B findings: N/A — Gate A failed.
 - [ ] Engineering effort estimates revised using feasibility findings.
+- [x] PrimAITE fallback acceptance rule proposed.
+- [x] PrimAITE fallback acceptance rule approved and pushed to origin.
 - [ ] PrimAITE fallback assessment completed within six hours, only if required.
 - [ ] Final simulator selected according to the stopping rule and ranking criteria.
 - [ ] OQ-001 formally resolved.
@@ -2140,24 +2316,14 @@ Any resulting requirement changes must be documented and approved separately bef
 
 ## Current decision status
 
-The technical reviewer has approved the recommendation to investigate YAWNING-TITAN first.
+OQ-001 remains open pending final simulator selection.
 
-This approval does not constitute final simulator selection.
+YAWNING-TITAN failed Gate A after 28 of 180 minutes and two of two permitted dependency changes. Installation failed before runtime testing; Gate B will not be conducted. The original acceptance rule was preserved. See §13 and the supporting log.
 
-OQ-001 remains open until the required feasibility investigation has been completed and the selection decision has been documented.
+PrimAITE is the next candidate. Its six-hour fallback is divided into a two-hour installation phase and a four-hour functional phase under §14. The refined acceptance rule was approved on 2026-12-03 and committed before PrimAITE testing began.
 
-No simulator installation or runtime testing has been performed.
+The original maximum combined investigation was 18 engineering hours. With Gate A terminated after 28 minutes and Gate B skipped, at most 360 additional minutes are allocated to PrimAITE.
 
-The feasibility stopping rules must be committed before testing begins.
+If PrimAITE fails either phase, proceed with Custom under §11. If it passes, apply the provisional-selection and comparison rule in §14.5.
 
-The maximum planned feasibility investigation is:
-
-- YAWNING-TITAN Gate A: 3 hours.
-- YAWNING-TITAN Gate B: 9 hours, conditional on Gate A passing.
-- PrimAITE fallback: 6 hours, only if YAWNING-TITAN fails.
-
-The maximum combined investigation is 18 engineering hours.
-
-If Gate A fails, the nine-hour Gate B allocation is not used.
-
-If the PrimAITE fallback also fails, proceed with Custom rather than extending the simulator investigation indefinitely.
+No requirements have been modified. Final simulator selection remains pending.

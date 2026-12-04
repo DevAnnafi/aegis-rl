@@ -174,3 +174,49 @@ None.
 ### Next assignment
 
 OQ-001 Gate A: YAWNING-TITAN installation and one seeded episode, outside the repository, 3-hour limit.
+
+---
+
+## 2026-12-03 — Session 4
+
+**Phase:** 2 (Literature Review, OQ-001 feasibility)
+
+### Assignment
+
+OQ-001 Gate A: install YAWNING-TITAN in an isolated environment and complete one seeded episode (3-hour limit).
+
+### Completed work
+
+- Fixed the Gate A acceptance rule before testing: at most two logged dependency changes (build tools included), no simulator source edits, one seeded episode within three hours.
+- Ran Gate A outside the repository with Python 3.10.22 and uv 0.13.10 against YAWNING-TITAN commit `db25f45` (package 2.0.1).
+- Recorded the evidence in `docs/literature/feasibility/gate-a-log.md` and the result in §13 of the OQ-001 note.
+- Wrote and approved the PrimAITE fallback rule (§14) before any PrimAITE testing.
+
+### Tests and results
+
+- **Gate A: Fail** after 28 of 180 minutes, with 2 of 2 changes used.
+- Gym 0.21.0's invalid requirement `opencv-python>=3.` caused three successive failures: setuptools validation, then wheel metadata generation (after constraining setuptools to 66), then uv dependency resolution (after constraining wheel to 0.38.4).
+- An older pip was identified as a possible workaround but not tried, because it would have been a third change.
+- The clone was unmodified (`git status --porcelain` and `git diff --stat` both empty). Nothing was installed, so `pip-freeze.txt` is empty.
+- YAWNING-TITAN's own code never ran, so the result says nothing about its runtime behaviour.
+
+### Technical decisions
+
+- Gate A failure accepted under the original rule; no exception made for switching installers. Gate B skipped.
+- PrimAITE fallback (§14): 2-hour install and seeded episode phase, then a 4-hour phase with four functional checks. At most two changes in total. Base package only (no `rl` extra). Python 3.11, the last version in its classifiers.
+- If PrimAITE fails either phase, proceed with Custom. If it passes, it becomes the provisional selection and is compared with Custom under §14.5.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Decide pass/fail rules and change budgets before seeing results, and keep them afterwards.
+- Read a traceback from the bottom up to find which tool actually raised the error.
+- Packaging tools have become stricter over time, so old packages with malformed metadata can stop installing even when their pins are unchanged.
+- Apply dependency workarounds from outside the cloned repository so the integrity check stays meaningful.
+
+### Next assignment
+
+PrimAITE fallback, installation phase: install the base package with Python 3.11 and complete one seeded episode (2-hour limit).
