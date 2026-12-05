@@ -220,3 +220,50 @@ None.
 ### Next assignment
 
 PrimAITE fallback, installation phase: install the base package with Python 3.11 and complete one seeded episode (2-hour limit).
+
+---
+
+## 2026-12-03 to 2026-12-04 — Session 5
+
+**Phase:** 2 (Literature Review, OQ-001 feasibility)
+
+### Assignment
+
+PrimAITE fallback, installation phase (§14.2 of the OQ-001 note): install the base package with Python 3.11 and complete one explicitly seeded episode within 120 minutes of working time.
+
+### Completed work
+
+- Tested PrimAITE v4.0.0 (commit `9861798`, Python 3.11.18, base package only), outside the repository.
+- Fixed the seeding rules before running: `env.reset(seed=42)` only; no PyTorch install, runtime patching or config-only seeding.
+- Wrote `run_episode.py` (fixed do-nothing action, no step cap).
+- Recorded the evidence in `docs/literature/feasibility/gate-p-log.md`.
+
+### Tests and results
+
+- **Installation phase: Fail** after 114 of 120 working minutes, with 2 of 2 changes used.
+- Change 1: setuptools 75.6.0. PrimAITE imports `pkg_resources` but does not declare setuptools, and uv environments do not include it.
+- Change 2: typer 0.15.4. Recent Typer no longer depends on Click, which PrimAITE's CLI imports; 0.15.4 restores Click and keeps it below 8.2.
+- Setup then succeeded, but `env.reset(seed=42)` raised `KeyError: 'torch'` in PrimAITE's `set_random_seed()`, which reads `sys.modules["torch"]` directly. This confirmed a defect found earlier by static inspection.
+- The clone was unmodified (`git status --porcelain` and `git diff --stat` empty).
+- The result does not show whether PrimAITE works with its `rl` extra, or anything about its simulation quality.
+
+### Technical decisions
+
+- Failure accepted under the pre-set rules. The functional phase was not run.
+- Under §14.5, the next step is Custom. The OQ-001 decision has not yet been written; OQ-001 remains open until it is.
+- The working-time budget was suspended once on 2026-12-03 (20:28). A second pause on 2026-12-04 was cancelled because work continued during it, so all time from 19:25 was counted.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Static inspection can predict runtime failures; here it did.
+- Undeclared dependencies can be hidden by the authors' environment (for example, older `venv` versions installing setuptools).
+- Run project code with the project's own interpreter (`.venv/bin/python`); editor run buttons may use a different Python.
+- A time budget is only meaningful if no work happens while it is paused.
+
+### Next assignment
+
+Write §13.2 (PrimAITE result) and the OQ-001 decision in the OQ-001 note, for review.
