@@ -1,7 +1,7 @@
 # OQ-001: Custom Simulator vs. Existing Benchmark — Parts 1 and 2
 
 **Date:** 2026-12-02  
-**Status:** Preliminary (Parts 1 and 2). Not a decision.
+**Status:** OQ-001 resolved: Custom selected under the predefined stopping rules (§16). Reviewer approved 2026-12-05.
 
 ## 1. Source: CybORG paper
 
@@ -93,7 +93,7 @@ Interpretation: Neither option is ruled out before Part 2. CybORG (specifically 
 
 **Date:** 2026-12-02
 
-**Status:** Recommendation approved. OQ-001 remains open pending feasibility testing.
+**Status:** Feasibility testing concluded; Custom selected (§16). Reviewer approved 2026-12-05.
 
 ## 7. Must-have criteria
 
@@ -1969,18 +1969,24 @@ If the ranges overlap, prefer YAWNING-TITAN over Custom because its Moderate R1 
 
 Reconsider Custom if extension requires a core rewrite or its revised effort range lies entirely above Custom's range.
 
-OQ-001 remains open, with a provisional candidate.
+This was the pre-test recommendation. The final decision is recorded in §16.
 
 ## 12. Affected requirements and open questions
 
-| ID | Current requirement or open question | Effect of adopting YAWNING-TITAN |
+| ID | Current requirement or open question | Effect of adopting YAWNING-TITAN (historical assessment) |
 |---|---|---|
-| OQ-001 | Custom simulator or extend an existing benchmark? | Remains open pending feasibility testing. |
+| OQ-001 | Custom simulator or extend an existing benchmark? | Resolved in this note: Custom selected under §§11 and 14.5; requirements update separately subject to approval. |
 | FR-013 | Node-targeted inspection action. | Review whether global scanning satisfies the research objectives or requires a node-targeted extension. |
 | FR-046 | Attacker entry-node requirements. | Evaluate optional random entry nodes and the `choose_new_entry_nodes` reset setting. External seeding must control both Python's global random generator and NumPy's random generator because the entry-node selection mechanisms use both. |
 | OQ-003 | Determine whether the defender receives inspection-only information, noisy alerts or other indicators. | YAWNING-TITAN's probabilistic detection mechanisms favour a noisy-alert observation model. Adoption would partially answer this design question, subject to experimental requirements and an information-leakage audit. |
 | OQ-015 | Determine whether blind recovery dominates inspection. | Evaluate the interaction between global scanning, node-targeted recovery, action costs and perceived compromise information. |
 | OQ-016 | Determine reset and seeding conventions. | Investigate external RNG control, repeated internal reseeding, entry-node randomization and compatibility with the intended training and evaluation protocols. |
+
+**Implications following the selection of Custom:**
+
+FR-013 and FR-046 remain unchanged because Aegis will define its own defensive actions and attacker entry-node mechanisms.
+
+OQ-003, OQ-015 and OQ-016 remain open and carry forward into Phase 3 (Architecture). OQ-016 must incorporate the seeding design input established in §16.
 
 ### Supporting implementation evidence
 
@@ -1993,7 +1999,7 @@ OQ-001 remains open, with a provisional candidate.
 
 ### Decision status
 
-These items require review if YAWNING-TITAN is adopted.
+YAWNING-TITAN was not selected. The remaining items are open design questions or existing requirements for Custom; the adoption-specific observations above are retained as historical evidence.
 
 OQ-003 is not formally resolved by identifying the existing simulator's probabilistic detection mechanisms.
 
@@ -2001,7 +2007,7 @@ The suitability of noisy alerts must still be assessed against the research obje
 
 FR-046 requires runtime verification of entry-node selection, reset behaviour and reproducibility.
 
-No functional or non-functional requirements are changed by this provisional decision.
+No functional or non-functional requirements are changed by this decision.
 
 The original requirements specification remains authoritative.
 
@@ -2075,10 +2081,7 @@ This result does not establish that YAWNING-TITAN is impossible
 to install. It establishes that installation was unsuccessful
 under the tested environment and predefined constraints.
 
-The next candidate is PrimAITE, subject to the six-hour fallback
-evaluation defined in Section 11.
-
-OQ-001 remains open pending the fallback evaluation.
+At this checkpoint, PrimAITE became the next candidate under the six-hour fallback in §11. That evaluation has since concluded; see §§15–16.
 
 ### 13.4 Supporting Evidence
 
@@ -2088,7 +2091,7 @@ OQ-001 remains open pending the fallback evaluation.
 
 ## 14. PrimAITE Fallback Acceptance Rule
 
-Status: Approved 2026-12-03, before testing.
+Status: Approved before execution, as recorded in the Gate P log; evaluation concluded (see §15).
 
 ### 14.1 Evaluation Constraints
 
@@ -2173,11 +2176,73 @@ simulator approach as specified in Section 11.
 
 ### 14.6 Evaluation Status
 
-- Installation phase: Not started.
-- Functional evaluation phase: Not started.
-- Dependency changes used: 0/2.
-- Result: Pending.
-- OQ-001: Open.
+- Installation phase: Fail; seeded reset failed before the first step.
+- Functional evaluation phase: Not conducted.
+- Dependency changes used: 2/2.
+- Working time used: 114/120 minutes.
+- Result: Fail under §14.2.
+- OQ-001: Custom selected under §14.5; see §16.
+
+---
+
+## 15. PrimAITE Fallback Result
+
+### 15.1 PrimAITE — Gate P
+
+- Evaluation dates: 2026-12-03 and 2026-12-04
+- Release: v4.0.0
+- Repository commit: `98617981d7f6ae2c3ffd9a8cc39944e05c9a09ea`
+- Python version: 3.11.18
+- Environment: isolated uv virtual environment, WSL2 Ubuntu
+- Installation scope: base package only, without RL or developer extras
+- Installation-phase limit: 120 working minutes
+- Recorded working time: 114 minutes (43 + 71)
+- Dependency changes permitted and used: 2/2
+- Simulator source modifications: none detected
+- Result: **Fail (installation phase)**
+
+The base package installed successfully. Post-installation setup initially failed twice:
+
+| Failure | Approved correction | Outcome |
+|---|---|---|
+| Missing `pkg_resources` | Install `setuptools==75.6.0`, the project's development pin | Import succeeded |
+| Missing `click` with Typer 0.29.3 | Pin `typer==0.15.4`; Click 8.1.8 resolved transitively | Setup succeeded |
+
+Setup completed on 2026-12-03 at 20:23:17 EST. The dependency snapshot contained 132 lines. Both permitted corrections were consumed.
+
+The initial start time was reconstructed from filesystem timestamps. A reviewer-approved overnight suspension clarified that the limit counts working time. Documentation time was counted, and a second attempted suspension was cancelled because the runner was edited during it. The log records 114 minutes at the seeded execution attempt; individual task durations are approximate.
+
+### 15.2 Seeded execution and integrity
+
+The runner used the packaged `data_manipulation.yaml` configuration (hash prefix `73c93965`), seed 42 and intended fixed defensive action 0 (`do-nothing`). At 20:36:38 EST on 2026-12-04, `env.reset(seed=42)` raised `KeyError: 'torch'` before the first step. The traceback identifies `set_random_seed()` in `primaite/session/environment.py`, line 58, indexing `sys.modules["torch"]` directly.
+
+This confirms the defect identified during static inspection in P2-Q4. The pre-execution decisions in Gate P log §7.4 prohibited a third dependency change, runtime patching and configuration-only seeding as a substitute for explicit seeded reset. No such workaround was attempted.
+
+Final `git status --porcelain` and `git diff --stat` returned empty output, and HEAD matched the selected commit. The ignored build directory was an installation artifact. The functional evaluation was not conducted.
+
+### 15.3 Interpretation and supporting evidence
+
+The result establishes failure to complete an explicitly seeded episode in the tested base-package environment under §14.2. It does not establish that PrimAITE cannot run with optional RL dependencies, that its simulation or observation model is poor, or that its Python 3.12 compatibility has been experimentally tested. No simulation steps or functional checks were completed. The observed time is the cost of the bounded attempt, not a repair-cost estimate.
+
+- [Gate P evaluation log](feasibility/gate-p-log.md)
+
+## 16. OQ-001 Decision
+
+**Decision:** Select Custom because both reuse candidates failed their predefined feasibility gates.
+
+**Basis:** YAWNING-TITAN failed Gate A (§13), triggering the PrimAITE fallback under §11. PrimAITE failed the installation phase (§15) under §14.2; §14.5 therefore directs selection of Custom. Neither failure reached simulation steps, so neither establishes inferior simulation quality or higher total engineering cost. Custom remains unimplemented, with Planned must-have assessments and provisional rankings. As §7.4 states: “Custom must not receive favourable assessments solely because its implementation defects have not yet been discovered.”
+
+**Mitigations:** Retain Custom's Weak R1 and R3 ratings. For R1, publish reproducible baseline configurations, seeds, evaluation procedures and results. For R3, explicitly document modeled mechanisms, abstractions and omitted real-world behavior, limiting claims accordingly.
+
+**Design inputs:**
+
+- Gate A's Gym packaging failure: maintain a tested dependency lock and clean-environment installation check.
+- Gate P's missing runtime dependencies: declare required dependencies explicitly and test base installation independently of optional extras.
+- Gate P's seeded-reset failure and YAWNING-TITAN's static reseeding findings (§9): use dedicated RNG objects and test explicit seeded reset and unseeded continuation without optional ML frameworks.
+
+**Hybrid:** Hybrid is not selected: Gate A prevented runtime validation of the YAWNING-TITAN components on which it depended. Its MIT licence permits reuse subject to its terms, but does not resolve compatibility or establish that component reuse is feasible; any later reuse requires separate assessment.
+
+OQ-001 is resolved in this note. Reviewer approved 2026-12-05. The requirements specification records the resolution separately and is otherwise unchanged.
 
 ---
 
@@ -2306,24 +2371,24 @@ simulator approach as specified in Section 11.
 - Compatibility placeholder replacement: N/A — Gate A failed before a task-based estimate was possible.
 - Gate B execution: N/A — Gate A failed.
 - Gate B findings: N/A — Gate A failed.
-- [ ] Engineering effort estimates revised using feasibility findings.
+- Engineering effort estimates: N/A — neither gate reached functional testing; total repair and integration costs remain unverified.
 - [x] PrimAITE fallback acceptance rule proposed.
-- [x] PrimAITE fallback acceptance rule approved and pushed to origin.
-- [ ] PrimAITE fallback assessment completed within six hours, only if required.
-- [ ] Final simulator selected according to the stopping rule and ranking criteria.
-- [ ] OQ-001 formally resolved.
+- [x] PrimAITE fallback acceptance rule approved before execution (Gate P log).
+- [x] Pre-test fallback-rule push independently verified.
+- [x] PrimAITE fallback terminated under its installation-phase stopping rule.
+- [x] Gate P result and limitations documented.
+- Functional evaluation: N/A — installation phase failed.
+- [x] Final simulator selected according to the stopping rule; rankings retained without post-result upgrades.
+- [x] OQ-001 decision recorded in §16.
+- [x] Final reviewer approval and permission to commit Session 6 changes.
 - [ ] Requirements specification updated if necessary and separately approved.
 
 ## Current decision status
 
-OQ-001 remains open pending final simulator selection.
+OQ-001 is resolved in this note: Custom is selected under §§11 and 14.5. Reviewer approved 2026-12-05.
 
-YAWNING-TITAN failed Gate A after 28 of 180 minutes and two of two permitted dependency changes. Installation failed before runtime testing; Gate B will not be conducted. The original acceptance rule was preserved. See §13 and the supporting log.
+YAWNING-TITAN failed Gate A after 28 of 180 minutes and two permitted dependency changes (§13). PrimAITE failed its installation phase after a recorded 114 of 120 working minutes and two permitted dependency changes (§15). Neither functional evaluation was conducted. Neither result establishes simulation quality or total integration cost.
 
-PrimAITE is the next candidate. Its six-hour fallback is divided into a two-hour installation phase and a four-hour functional phase under §14. The refined acceptance rule was approved on 2026-12-03 and committed before PrimAITE testing began.
+Custom's must-have assessments remain Planned and its Weak R1 and R3 ratings remain unchanged. The mitigation proposals and design inputs are recorded in §16.
 
-The original maximum combined investigation was 18 engineering hours. With Gate A terminated after 28 minutes and Gate B skipped, at most 360 additional minutes are allocated to PrimAITE.
-
-If PrimAITE fails either phase, proceed with Custom under §11. If it passes, apply the provisional-selection and comparison rule in §14.5.
-
-No requirements have been modified. Final simulator selection remains pending.
+No requirements have been modified. Updating OQ-001 in `docs/requirements.md`, committing this note and beginning Phase 3 require separate approval.

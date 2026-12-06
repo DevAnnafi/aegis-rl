@@ -267,3 +267,53 @@ None.
 ### Next assignment
 
 Write §13.2 (PrimAITE result) and the OQ-001 decision in the OQ-001 note, for review.
+
+---
+
+## 2026-12-05 — Session 6
+
+**Phase:** 2 (Literature Review, closing OQ-001)
+
+### Assignment
+
+Record the PrimAITE result and resolve OQ-001 under the pre-set fallback rules.
+
+### Completed work
+
+- Added §15 (PrimAITE fallback result) and §16 (OQ-001 decision) to `docs/literature/oq-001-simulator-decision.md`.
+- Updated §12, §14.6, the status lines, the checklist and *Current decision status*.
+- OQ-001 decision reviewed and approved.
+
+### Tests and results
+
+None run this session. The decision rests on the two recorded feasibility results:
+
+- **YAWNING-TITAN, Gate A: Fail** (28 of 180 minutes, 2/2 changes). Gym 0.21.0's invalid metadata blocked installation.
+- **PrimAITE, installation phase: Fail** (114 of 120 working minutes, 2/2 changes). An explicitly seeded reset raised `KeyError: 'torch'`.
+
+### Technical decisions
+
+- **OQ-001 resolved: Custom selected** because both reuse candidates failed their pre-set gates (§§11, 14.5). The decision does not claim Custom is better overall.
+- Hybrid not selected: Gate A prevented runtime validation of the YAWNING-TITAN components it depended on. Their MIT licence permits reuse but does not show that reuse is feasible.
+- Design inputs for Phase 3: a tested dependency lock and clean-install check; explicitly declared dependencies, with base installation tested without optional extras; dedicated RNG objects, with seeded and unseeded reset tested without ML frameworks.
+- FR-013 and FR-046 stay as specified. OQ-003, OQ-015 and OQ-016 carry into Phase 3.
+
+### Limitations
+
+- Neither failure reached simulation steps, so neither says anything about simulation quality or total integration cost.
+- Custom's must-haves remain Planned, and its Weak R1 and R3 ratings stand. Mitigations: publish reproducible baselines (R1) and document what the simulation does and does not model (R3).
+- Evaluation criteria and some decision rules were revised after reading began; the changes are logged in §7.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- A decision that follows a pre-set rule should say so, rather than argue that the chosen option is best.
+- A negative feasibility result is limited to what was actually tested.
+- Permission to reuse code (a licence) is not evidence that reuse is feasible.
+
+### Next assignment
+
+Awaiting permission to begin Phase 3 (Architecture).
