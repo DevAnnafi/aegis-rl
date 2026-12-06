@@ -273,6 +273,8 @@ The following questions must be investigated before their associated architectur
 
 **Resolution phase:** Literature review.
 
+**Resolution (2026-12-05):** Resolved: custom simulator selected under the predefined fallback rules. See §16 of `docs/literature/oq-001-simulator-decision.md`.
+
 ### OQ-002: Research Novelty
 
 **Question:** What research gap exists in graph-based reinforcement learning for autonomous cyber defense and generalization?
