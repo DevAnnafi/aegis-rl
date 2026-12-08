@@ -971,6 +971,60 @@ update at the end of this section):
 - No OQ-002 searching, reading or evidence extraction may take place
   while paused.
 
+#### Resumption (2026-12-08)
+
+- Research execution: **In progress.** Resumed 2026-12-08 17:13:17 EST.
+- Starting commit: `e9fc5d7`.
+- Evidence-collection time consumed at resumption: 48 minutes and 49 seconds.
+- General discovery remaining at resumption: 86 minutes and 11 seconds.
+- General discovery cutoff: 2026-12-08 18:39:28 EST.
+- Falsification reserve: 2026-12-08 18:39:28–18:54:28 EST.
+- Hard deadline: 2026-12-08 18:54:28 EST.
+- Current activity: Q2.
+
+#### Research clock after Q2 (2026-12-08)
+
+- Q2 working time: 23m 43s (17:13:17–17:37:00 EST).
+- Cumulative evidence-collection time consumed: 72m 32s.
+- General discovery remaining: 62m 28s.
+- Protected falsification reserve: 15m.
+- Total remaining: 77m 28s.
+- General discovery cutoff: 2026-12-08 18:39:28 EST (unchanged).
+- Hard deadline: 2026-12-08 18:54:28 EST (unchanged).
+- Clock accounting assumes continuous research activity and
+  minute-level precision for the Q2 completion timestamp.
+- Fixed queries: Q1 screening complete (administratively open); Q2
+  screening complete; Q3–Q6 not started.
+- **Next activity: Q3, ready to begin.**
+
+#### Time-allocation decision (2026-12-08 17:38 EST)
+
+**Decision: Option A.** Prioritize completing all six registered search
+queries before conducting priority full-text extraction and mandatory
+forward citation tracking.
+
+Rationale:
+
+- Preserves the pre-registered search protocol.
+- Reduces the risk of overlooking conflicting prior work.
+- Prioritizes breadth of discovery before depth of extraction.
+- Accepts that some included papers may remain incompletely extracted
+  within the time budget.
+
+Revised working schedule (EST):
+
+| Time | Activity |
+|---|---|
+| 17:38–17:58 | Q3–Q6 screening |
+| 17:58–18:24 | Priority extraction of King, Sandoval and Chen |
+| 18:24–18:39:28 | Mandatory forward citation tracking of Nyberg and Janisch |
+| 18:39:28–18:54:28 | Protected candidate-gap falsification |
+
+These are flexible working targets, not protocol amendments.
+
+If time prevents complete extraction, explicitly record unresolved
+evidence and qualify any resulting research-gap claims.
+
 ### Q1 — Preliminary Screening
 
 **Status:** Preliminary. Decisions are based on titles and search-result
@@ -1651,6 +1705,202 @@ have not been independently verified.
 
 No evidence levels or research novelty conclusions
 are assigned from abstract claims alone.
+
+### Q2 — Search Execution and Screening
+
+#### Search metadata
+
+- Platform: Google Scholar
+- Query: (CybORG OR "CAGE challenge" OR "YAWNING-TITAN" OR PrimAITE) (graph OR GNN)
+- Year filter: 2019–2026
+- Sorting: Relevance
+- Boolean syntax: OR used directly
+- Total reported results: Approximately 9,900
+- Results screened: First 20
+- Abstracts examined: 7
+- Working time: Pending researcher confirmation
+
+An initial unfiltered search returned approximately 16,900 results. The year filter was subsequently applied before official screening. Only the filtered result set contributes to Q2 disposition counts.
+
+#### Screening decisions
+
+| ID | Authors | Decision | Sub-tag | 2023+ | Duplicate? | Reason |
+|---|---|---|---|---|---|---|
+| Q2-R01 | King et al. (2025) | Duplicate | N/A | Yes | Q1-R01 | Previously screened |
+| Q2-R02 | Li et al. (2026) | Duplicate | N/A | Yes | Q1-R02 | Previously screened |
+| Q2-R03 | Kiely et al. (2025) | Unclear | Potential A-graph/A-general | Yes | Pending R06 comparison | MARL benchmark contribution; graph-based defensive policy and generalization evaluation unverified |
+| Q2-R04 | Kluge et al. (2026) | Include A | A-graph | Yes | No identified | Inductive GNN-PPO distributed defensive policies under partial observability |
+| Q2-R05 | Dahle et al. (2026) | Excluded | N/A | Yes | No identified | Compromised UAV detection; no defensive RL policy indicated |
+| Q2-R06 | Kiely et al. (2025) | Unclear | Potential A-graph/A-general | Yes | Probable R03 overlap | Nearly identical abstract; publication relationship requires verification |
+| Q2-R07 | Silva (2026) | Include A | A-graph/A-general (provisional) | Yes | No identified | Safety-constrained graph MARL with topology and adaptive adversary stress tests |
+| Q2-R08 | King et al. (2026) | Duplicate | N/A | Yes | Q1-R14/R01 | Previously screened publication version |
+| Q2-R09 | Wang et al. (2025) | Duplicate | N/A | Yes | Q1-R12 | Previously screened |
+| Q2-R10 | Swaby et al. (2024) | Include B | N/A | Yes | No identified | Graph-based adversary modeling and prediction; defensive RL policy not established |
+| Q2-R11 | Shi et al. (2024) | Duplicate | N/A | Yes | Q1-R08 | Previously screened |
+| Q2-R12 | Chen et al. (2025) | Unclear | Potential A-graph/A-general | Yes | No identified | Unseen topology evaluation reported; explicit RL methodology unverified |
+| Q2-R13 | Sandoval et al. (2025) | Include A | A-graph/A-general | Yes | No identified | GAT-based defensive RL evaluated across varying network sizes and unexpected topology changes |
+| Q2-R14 | Zeng et al. (2025) | Excluded | N/A | Yes | No identified | News detection |
+| Q2-R15 | Zheng et al. (2024) | Excluded | N/A | Yes | No identified | Robotic navigation |
+| Q2-R16 | Mencattini et al. (2025) | Excluded | N/A | Yes | No identified | Biomedical research |
+| Q2-R17 | Ye et al. (2024) | Excluded | N/A | Yes | No identified | EEG emotion recognition |
+| Q2-R18 | Wang et al. (2024) | Excluded | N/A | Yes | No identified | Skeleton-based interaction recognition |
+| Q2-R19 | Wang et al. (2026) | Excluded | N/A | Yes | No identified | Neuroscience |
+| Q2-R20 | Xie et al. (2026) | Excluded | N/A | Yes | No identified | Medical image segmentation |
+
+#### Disposition counts
+
+- Records screened: 20
+- Confirmed duplicates: 5
+- Included Category A: 3
+- Included Category B: 1
+- Unclear: 3
+- Inaccessible: 0
+- Excluded: 8
+- New nonduplicate records: 15
+- New included records: 4
+- Potential additional duplication: Q2-R03 and Q2-R06
+- Saturation contribution: Reset consecutive no-new-evidence count to zero.
+
+Counts are record-level and provisional until the Kiely publication relationship is resolved.
+
+#### Newly included papers
+
+##### Q2-R04 — Kluge et al. (2026)
+
+Title: Inductive Graph-Based Multi-Agent Reinforcement Learning for Autonomous Cyber Defense
+
+- Category: A-graph
+- Evidence basis: Author abstract supplied by researcher
+- Formulation: Dec-POMDP
+- Method: GNN-based multi-agent PPO
+- Baseline: Expert-informed heuristic defensive policy
+- Explainability: Reward decomposition and action distribution analysis
+- Reported result: Performance comparable to benchmark solutions
+- Reported limitation: Reward misalignment favors reactive connectivity control over proactive situational awareness
+- Held-out generalization: Unverified
+- Evidence level: Pending full extraction
+- Extraction priority: High
+
+##### Q2-R07 — Silva (2026)
+
+Title: Safety-Contract Graph Multi-Agent Reinforcement Learning for Autonomous Network Security Response
+
+Source: https://arxiv.org/abs/2606.13832
+
+- Publication status: Preprint
+- Category: A-graph; provisional A-general
+- Evidence basis: Author abstract supplied by researcher
+- Environment: CAGE Challenge 4
+- Methods: ACD3-GAT and C-MAPPO-GAT
+- Baselines: IPPO and MAPPO-GAT
+- Constraints: Recovery time, false-positive response and firewall disruption
+- Evaluation: Three 200-episode seeds per method
+- Downtime budget: 50
+- MAPPO-GAT: 100% violation rate; mean downtime cost 355.4
+- C-MAPPO-GAT: 0.3% violation rate; mean downtime cost 15.5
+- ACD3-GAT: 13.8% violation rate; mean downtime cost 48.2
+- Topology-seed and adaptive Red-process stress tests reported
+- Held-out sizes, topology families and attacker policies: Unverified
+- Evidence level: Pending full extraction
+- Extraction priority: High
+
+##### Q2-R10 — Swaby et al. (2024)
+
+Title: Machine Theory of Mind for Autonomous Cyber-Defence
+
+- Category: B
+- Evidence basis: Author abstract supplied by researcher
+- Method: Graph-In, Graph-Out Theory of Mind (GIGO-ToM)
+- Baseline: Graph-In, Dense-Out Theory of Mind (GIDO-ToM)
+- Objective: Predict adversarial goals and attack trajectories
+- Metric: Network Transport Distance (NTD)
+- Reported generalization: Prediction of unseen adversarial agents across network topologies
+- Direct defensive RL decision-making: Not established
+- Evidence level: Pending light extraction
+- Extraction priority: Medium
+
+##### Q2-R13 — Sandoval et al. (2025)
+
+Title: An Attentive Graph Agent for Topology-Adaptive Cyber Defence
+
+- Category: A-graph and A-general
+- Evidence basis: Author abstract supplied by researcher
+- Environment: Customized CybORG
+- Representation: Directed graph with node, edge and global features
+- Method: GAT integrated with policy gradient methods
+- Comparisons: Flattened alternatives and configuration-specific trained policies
+- Reported results: Comparable performance across varying network sizes within the same structural distribution
+- Unexpected topology changes: Explicitly evaluated
+- Held-out network sizes: Training/evaluation separation requires verification
+- Unseen topology families: Unverified
+- Unseen attacker policies: Unverified
+- Zero-shot transfer: Unverified
+- Evidence level: Pending full extraction
+- Extraction priority: Very high
+
+#### Unresolved evidence
+
+Q2-R12 — Chen et al. (2025)
+
+Title: Topology-Adaptive Network Defense Leveraging Graph Attention Network v2 and Multi-Task Learning: A Generalization Approach
+
+- Method: GATv2-MTL
+- Environment: CybORG
+- Training: Cross-scenario multi-task learning across multiple topologies
+- Baseline: MPNN
+- Reported improvement in mean average reward: 35.3%
+- Reported improvement in average Perfect Episode Rate: 58.3%
+- Evaluation across unseen network structures explicitly reported
+- Explicit RL algorithm and training methodology remain unverified
+- Unseen topology families and attacker policies remain unverified
+- Retain as potentially conflicting unresolved evidence
+- Extraction priority: Very high
+
+Q2-R03 and Q2-R06 — Kiely et al. (2025)
+
+- Both publications introduce CAGE Challenge 4 as a MARL environment for enterprise network defense.
+- Their abstracts are nearly identical.
+- Search snippets indicate graph-based observations and graph-edit actions.
+- The relationship between the publications remains unverified.
+- Do not count them as two independent research contributions.
+- Do not confirm duplication without sufficient publication-level evidence.
+- Graph-based defensive policy implementation and held-out generalization remain unverified.
+
+#### Research implications
+
+The Q2 results identify additional prior work potentially overlapping with Aegis.
+
+Sandoval et al. report generalization across varying network sizes within a consistent structural distribution.
+
+Chen et al. report evaluation across unseen network structures, but their RL methodology and precise evaluation protocol require verification.
+
+Kluge et al. investigate inductive graph-based MARL, while Silva investigates safety-constrained graph MARL under topology and adversarial stress tests.
+
+No research gap or novelty claim is established at this stage.
+
+All reported findings are abstract-level evidence supplied by the researcher and have not undergone independent full-text verification.
+
+#### Outstanding actions
+
+- [x] Record Q2 completion timestamp and working time.
+- [ ] Resolve the relationship between Q2-R03 and Q2-R06.
+- [ ] Verify Chen et al.'s RL methodology.
+- [ ] Extract Sandoval et al.'s training and evaluation protocol.
+- [ ] Verify Kluge et al.'s generalization experiments.
+- [ ] Verify Silva's topology and adversarial stress-test separation.
+- [ ] Complete Q3–Q6.
+- [ ] Complete mandatory forward citation tracking.
+- [ ] Complete candidate-gap falsification searches.
+
+Do not assign final evidence levels or declare novelty based on abstract screening.
+
+#### Q2 — Timing and status
+
+- Start: 2026-12-08 17:13:17 EST.
+- Completion: 2026-12-08 17:37:00 EST (minute-level precision).
+- Working time: 23m 43s.
+- Q2 screening: **Complete.** Outstanding verification requirements
+  above are retained.
 
 ---
 
