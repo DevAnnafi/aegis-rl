@@ -41,6 +41,13 @@ evidence collected.
 - Search execution status: Not started.
 - Technical reviewer approval: Approved 2026-12-06 19:11 EST.
 
+Execution details added after registration:
+
+- Pre-registered protocol commit: `6bd73b3`.
+- Remote verification: Confirmed by technical reviewer.
+- Search start: 2026-12-06 19:12:58 EST.
+- Search execution status: In progress (see §5.3).
+
 The protocol must be approved before the first search is executed.
 
 The protocol approval timestamp and search start timestamp will be
@@ -792,10 +799,1010 @@ All revisions were made before literature searching began.
 - [x] Permission granted to commit the approved protocol.
 - [x] Approved protocol committed before searching.
 - [x] Approved protocol pushed to origin main.
-- [ ] Remote commit independently verified.
-- [ ] Search start timestamp recorded.
+- [x] Remote commit independently verified.
+- [x] Search start timestamp recorded.
 
 ---
 
 **Current status:** Search protocol approved and committed before
 searching. Literature searching has not started.
+
+The status line above records the state at registration. It is
+superseded by the current execution status in §5.3.
+
+---
+
+## 5. Search Execution Log
+
+### 5.1 Execution Details
+
+- Pre-registered protocol commit: `6bd73b3`.
+- Protocol approval: 2026-12-06 19:11 EST.
+- Remote verification: Confirmed by technical reviewer.
+- Search start: 2026-12-06 19:12:58 EST.
+- Search execution status: In progress.
+- Total evidence-collection budget: 150 minutes.
+- General discovery limit: 135 minutes.
+- Protected falsification reserve: 15 minutes.
+- General discovery cutoff: 2026-12-06 21:27:58 EST.
+- Hard deadline: 2026-12-06 21:42:58 EST.
+
+The deadlines assume uninterrupted working time.
+
+### 5.2 Search Activities
+
+| Activity ID | Date/time | Platform | Query or originating paper | Year filter | Returned | Screened | Duplicates | Included A | Included B | Unclear | Inaccessible | Excluded | Saturation contribution | Working time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N1a | Not recorded | IEEE Xplore (direct) | Nyberg et al. (2022), DOI retrieval | N/A | 1 | — | — | — | — | — | — | — | N/A | Not recorded |
+| N1b | Not recorded | KTH DiVA | Nyberg et al. (2022), title search | N/A | Not recorded | — | — | — | — | — | — | — | N/A | Not recorded |
+| N1c | Not recorded | Google Scholar | Nyberg et al. (2022), title search | N/A | Not recorded | — | — | — | — | — | — | — | N/A | Not recorded |
+| N1d | Not recorded | IEEE Xplore via NYU Libraries | Nyberg et al. (2022), full-text retrieval | N/A | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | N/A | Not recorded |
+| **N1 total** | 19:12:58–19:41:52 EST | | Nyberg et al. (2022) | | | **1 unique** | | **1** | 0 | 0 | 0 | 0 | N/A | **28 min 54 s** |
+
+N1a–N1d are retrieval attempts for a single paper. They count as one
+unique screened paper and one Category A inclusion, not four.
+
+#### Nyberg retrieval notes
+
+1. N1a, IEEE Xplore (direct): full text required a subscription.
+2. N1b, KTH DiVA: the repository website could not be accessed.
+3. N1c, Google Scholar: did not resolve the access restriction.
+4. N1d, IEEE Xplore via NYU Libraries institutional subscription:
+   full text retrieved successfully.
+
+Primary source used:
+
+- Title: Cyber Threat Response Using Reinforcement Learning in Graph-Based Attack Simulations
+- Authors: Nyberg et al.
+- Publication year: 2022
+- Source version: Published conference paper
+- DOI: 10.1109/NOMS54207.2022.9789835
+- Direct PDF URL: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9789835
+- Persistent URL: https://doi.org/10.1109/NOMS54207.2022.9789835
+
+Individual retrieval timestamps and durations were not recorded.
+
+**Nyberg investigation timing:**
+
+- Start: 2026-12-06 19:12:58 EST.
+- End: 2026-12-06 19:41:52 EST.
+- Elapsed working time: 28 minutes and 54 seconds.
+- Planned allocation: 25 minutes.
+- Allocation exceeded by: 3 minutes and 54 seconds.
+
+At the recorded completion time (19:41:52 EST):
+
+- General discovery remaining: 106 minutes and 6 seconds.
+- Total evidence-collection time remaining: 121 minutes and 6 seconds.
+- Protected falsification reserve: 15 minutes.
+
+#### Research-clock update
+
+- Nyberg investigation completed: 2026-12-06 19:41:52 EST.
+- Documentation and technical review interval: 9 minutes and 29 seconds
+  (19:41:52–19:51:21 EST), excluded from the evidence-collection budget.
+- Evidence collection resumed: 2026-12-06 19:51:21 EST.
+- Evidence-collection time consumed: 28 minutes and 54 seconds.
+- General discovery remaining: 106 minutes and 6 seconds.
+- Protected falsification reserve: 15 minutes.
+- Total remaining: 121 minutes and 6 seconds.
+- Revised general discovery cutoff: 2026-12-06 21:37:27 EST.
+- Revised hard deadline: 2026-12-06 21:52:27 EST.
+
+The revised cutoff and deadline supersede those in §5.1, which assumed
+uninterrupted working time.
+
+#### Research pause (2026-12-06)
+
+- Evidence clock running: 19:51:21–19:52:14 EST (53 seconds). No Q1
+  searching was performed; the interval is counted conservatively
+  because the clock was running.
+- Evidence clock stopped: 2026-12-06 19:52:14 EST, when the researcher
+  stopped work.
+- Pause recorded: 2026-12-06 19:52:27 EST. The time from 19:52:14 is
+  documentation only and is excluded from the budget.
+- Total evidence-collection time consumed: 29 minutes and 47 seconds
+  (28:54 Nyberg + 0:53 after resuming).
+- General discovery remaining: 105 minutes and 13 seconds.
+- Protected falsification reserve: 15 minutes (unchanged).
+- Total remaining: 120 minutes and 13 seconds.
+- On resumption: general discovery cutoff = resume time + 105:13;
+  hard deadline = resume time + 120:13.
+- No OQ-002 searching, reading or evidence extraction may take place
+  while paused.
+
+The cutoff and deadline in the research-clock update above
+(21:37:27 and 21:52:27 EST) no longer apply.
+
+**Nyberg primary-source investigation: Closed.** Independent technical
+reviewer verification of the extracted claims remains pending (§6.1).
+
+### 5.3 Current Execution Status
+
+Status at registration of the Nyberg investigation (superseded by the
+update at the end of this section):
+
+- Search execution: In progress.
+- Unique papers screened: 1.
+- Category A inclusions: 1.
+- Category B inclusions: 0.
+- Included papers from 2023 onward: 0.
+- Fixed queries completed: 0 of 6.
+- Mandatory forward-citation searches completed: 0 of 2.
+- Research novelty determination: Pending.
+- Nyberg primary-source investigation: Closed (2026-12-06 19:41:52 EST).
+- Next activity: Q1, ready to begin.
+- Research execution: In progress. Paused 2026-12-06 19:52:14 EST;
+  resumed 2026-12-07 19:02:02 EST.
+- Evidence-collection time consumed at resumption: 29 minutes and 47 seconds.
+- General discovery remaining at resumption: 105 minutes and 13 seconds.
+- Protected falsification reserve: 15 minutes.
+- Total remaining at resumption: 120 minutes and 13 seconds.
+- General discovery cutoff: 2026-12-07 20:47:15 EST.
+- Falsification reserve window: 20:47:15–21:02:15 EST.
+- Hard deadline: 2026-12-07 21:02:15 EST.
+
+#### Status at pause (2026-12-07)
+
+- Research execution: **Paused** at 2026-12-07 19:21:04 EST, on the
+  researcher's statement that no evidence collection occurred after that
+  time.
+- Evidence-collection time consumed: 48 minutes and 49 seconds
+  (28:54 Nyberg + 0:53 on 2026-12-06 + 19:02 Q1). No documentation-only
+  intervals were identified within the counted periods.
+- General discovery remaining: 86 minutes and 11 seconds.
+- Protected falsification reserve: 15 minutes (unchanged).
+- Total remaining: 101 minutes and 11 seconds.
+- On resumption: general discovery cutoff = resume time + 86:11; hard
+  deadline = resume time + 101:11. The 20:47:15 and 21:02:15 times above
+  no longer apply.
+- Unique papers screened: 20 (Nyberg + 19 unique Q1 records).
+- Category A inclusions: 11 (Nyberg + 10 from Q1).
+- Category B inclusions: 2.
+- Unclear: 4. Inaccessible: 0. Excluded: 3. Duplicate records: 1.
+- Included papers from 2023 onward: 12 (all Q1 inclusions).
+- Fixed queries: Q1 abstract screening complete; Q1 administratively
+  open (total result count and R20 retrieval status outstanding).
+  Q2–Q6 not started.
+- Mandatory forward-citation searches completed: 0 of 2.
+- Outstanding duplicate checks: Q1-R01/R14, Q1-R08/R09, Q1-R04/R08/R09.
+- Research novelty determination: Pending. OQ-002 is not resolved.
+- **Next activity: Q2.**
+- No OQ-002 searching, reading or evidence extraction may take place
+  while paused.
+
+### Q1 — Preliminary Screening
+
+**Status:** Preliminary. Decisions are based on titles and search-result
+snippets, not complete abstracts. They are provisional until confirmed.
+
+**Query:** `("graph neural network" OR GNN) "reinforcement learning" ("cyber defense" OR "cyber defence")`
+
+| Field | Value |
+|---|---|
+| Activity ID | Q1 |
+| Recorded | 2026-12-07 19:06 EST |
+| Platform | Google Scholar |
+| Actual query syntax used | `("graph neural network" OR GNN) "reinforcement learning" ("cyber defense" OR "cyber defence")`; `OR` used directly, no separate variants run |
+| Year filter | 2019–2026, applied in Google Scholar |
+| Ordering | Default relevance |
+| Results returned | Pending |
+| Results screened | 20 (preliminary, titles and snippets) |
+| Working time | Pending final screening completion |
+
+| Rank | Paper | Year | Preliminary decision | Reason |
+|---:|---|---|---|---|
+| 1 | King et al. — Automated cyber defense with generalizable graph-based RL agents | 2025 | A-graph, A-general candidate | Direct research overlap |
+| 2 | Li et al. — ACDZero | 2026 | A-graph candidate | Graph-based defensive policy learning |
+| 3 | Palmer et al. — DRL for autonomous cyber defence: A survey | 2023 | Exclude | Secondary literature; retained for discovery |
+| 4 | Xu et al. — Efficient network defense policies via GNN-enhanced RL | 2025 | A-graph candidate | Direct defensive RL application |
+| 5 | Goel — Enhancing network resilience through ML-powered graph combinatorial optimization | 2023 | Unclear | Defensive RL scope requires verification |
+| 6 | Jaber et al. — Automated cybersecurity response for critical infrastructures | 2025 | A-graph candidate | GNN and RL defensive response |
+| 7 | Radha et al. — Adaptive cybersecurity risk management in FinTech | 2025 | Unclear | Operational defensive actions not established |
+| 8 | Shi et al. — Autonomous Cyber Defense using GAT Enhanced RL | 2024 | A-graph candidate | Direct defensive RL application |
+| 9 | Shi et al. — Autonomous cyber defense for AIoT | 2025 | A-graph candidate | Possible extended version of rank 8 |
+| 10 | Mou et al. — Model-based graph RL for cyber-attack defense | 2026 | A-graph candidate | Graph-based defensive RL in power systems |
+| 11 | Kumar et al. — Adaptive NeuroDefense | 2026 | A-graph candidate | GNN and DQN self-healing architecture |
+| 12 | Wang et al. — Learning Autonomous Defense Strategies via Multi-Agent GNNs | 2025 | A-graph candidate | Multi-agent defensive RL |
+| 13 | Manohar et al. — ZT-GNN-MARL | 2026 | A-graph candidate | Adaptive defensive decision-making |
+| 14 | King et al. — Generalizable Graph-based RL Agents | 2026 | Probable duplicate | Likely published version of rank 1 |
+| 15 | Kiranmai et al. — Proactive Ransomware Detection | 2025 | Unclear | Exclude if limited to detection |
+| 16 | Fondo et al. — Agentic RL for Polymorphic Adversarial AI Threats | 2026 | A-graph candidate | RL-based mitigation |
+| 17 | Addu — AI-Driven Adaptive Cyber Defense Systems | 2024 | Unclear | Primary experimental contribution not established |
+| 18 | Mitra et al. — Use of GNNs in aiding defensive cyber operations | 2024 | Probable exclusion | Appears to be a survey; confirm abstract |
+| 19 | Zhang — Adaptive Cyber Defense Using Dynamic Attack Graphs and GNNs | 2026 | Unclear | RL component not established |
+| 20 | Mark — Combining DQNs with GNNs for Network Attack Prediction | 2025 | Unclear | Citation-only result; primary source and scope unverified |
+
+All 20 results are dated 2023 or later according to the supplied search
+metadata.
+
+#### Abstract confirmations
+
+##### Q1-R01 — King et al. (2025)
+
+- Title: Automated Cyber Defense with Generalizable Graph-based Reinforcement Learning Agents.
+- Authors: Isaiah J. King, Benjamin Bowman, H. Howie Huang.
+- Source: https://arxiv.org/abs/2509.16151 (DOI 10.48550/arXiv.2509.16151).
+- Publication status: arXiv preprint; v1 submitted 2025-09-19; no later
+  version or journal reference listed on the abstract page.
+- Screening basis: Abstract.
+- Screening decision: Include A.
+- Sub-tags: A-graph, A-general.
+- From 2023 onward: Yes.
+- Duplicate check: Potential duplicate of Q1-R14; pending confirmation.
+- Evidence level: Pending full extraction.
+
+**Inclusion rationale:** The paper investigates autonomous cyber defense
+using attributed-graph observations within a two-player "context-based
+partially observable Markov decision problem". The authors claim their
+agents "zero-shot adapt" and defend "never-before-seen networks" against
+"a wide range of adversaries" in multi-agent environments.
+
+These are the authors' claims from the abstract. They do not establish
+which generalization dimensions were experimentally tested.
+
+**Relevance to Aegis:** Direct overlap with the proposed research
+direction. Full extraction is required to determine which generalization
+dimensions were experimentally tested.
+
+**Novelty assessment:** Pending.
+
+**Reviewer check (abstract page, 2026-12-07):** Title, authors, version
+and the quoted phrases were checked against the arXiv abstract page. The
+researcher's first draft said "process", "unseen networks" and "multiple
+adversaries"; the abstract's wording is "problem", "never-before-seen
+networks" and "a wide range of adversaries", and the entry above uses the
+abstract's wording. The paper body has not been checked.
+
+##### Q1-R03 — Palmer et al. (2023)
+
+- Title: Deep Reinforcement Learning for Autonomous Cyber Defence: A Survey.
+- Source: https://arxiv.org/abs/2310.07745
+- Publication status: arXiv preprint (v3, September 2024, was used in OQ-001).
+- Screening basis: Abstract.
+- Screening decision: Excluded.
+- Exclusion reason: Secondary literature (survey).
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate within Q1. Previously identified in
+  §2.4 as a discovery source.
+- Evidence level: N/A.
+- Retain for citation discovery: Yes.
+
+**Exclusion rationale:** The paper surveys existing DRL literature,
+compares ACD benchmarking environments, conceptualizes an idealized
+defensive agent, and identifies open research questions. It does not
+report an original experimental evaluation in the supplied abstract.
+
+**Relevance to Aegis:** Useful for identifying primary research,
+benchmarking environments, scalability challenges, and potential
+research gaps.
+
+**Novelty assessment:** Not applicable as primary evidence.
+
+##### Q1-R04 — Xu et al. (2025)
+
+- Title: Efficient Network Defense Policies via GNN-Enhanced Reinforcement Learning.
+- Source: Not yet recorded (link or DOI required).
+- Publication venue: The Journal of Supercomputing.
+- Publication status: Journal article, according to search metadata.
+- Screening basis: Abstract.
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- From 2023 onward: Yes.
+- Duplicate check: Potential overlap with Q1-R08 and Q1-R09; pending
+  confirmation. Basis for the suspected overlap not yet recorded.
+- Evidence level: Pending full extraction.
+
+**Inclusion rationale:** The paper proposes GraphSAGE-PPO (GPPO),
+integrating graph neural networks into the PPO actor-critic framework
+for autonomous network defense against Advanced Persistent Threats.
+The authors report experimental evaluation using CybORG.
+
+**Relevance to Aegis:** Directly relevant to GNN-based defensive policy
+learning and relational reasoning between network hosts.
+
+**Outstanding verification:**
+
+- Graph representation and node features.
+- Observation and action space design.
+- Training and evaluation methodology.
+- Network sizes and topology families.
+- Whether evaluation networks were excluded from training.
+- Attacker policies and incident scenarios.
+- Baseline algorithms and evaluation metrics.
+- Relationship to Q1-R08 and Q1-R09.
+
+**Novelty assessment:** Pending.
+
+##### Q1-R05 — Goel (2023)
+
+- Title: Enhancing Network Resilience Through Machine Learning-Powered Graph Combinatorial Optimization: Applications in Cyber Defense and Information Diffusion.
+- Source: https://arxiv.org/abs/2310.10667
+- Publication type: Thesis.
+- Screening basis: Abstract.
+- Screening decision: Include B.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending light extraction.
+
+**Inclusion rationale:** The thesis investigates graph-based Active
+Directory defense using reinforcement learning and evolutionary
+diversity optimization to generate edge-blocking defensive plans. The
+RL component appears to train attacking policies to inform defensive
+optimization.
+
+**Relevance to Aegis:**
+
+- Graph-based defensive optimization.
+- Attack graph representations.
+- Edge-blocking defensive actions.
+- Scalability across large network graphs.
+
+**Classification limitation:** The abstract does not establish that the
+defensive policy itself is learned directly through reinforcement
+learning. Generalization to unseen graphs is described for a separate
+information diffusion task and must not be attributed to the cyber
+defense experiments.
+
+**Extraction requirement:** Light extraction. Reconsider Category A if
+primary-source evidence establishes direct RL-based defensive
+decision-making.
+
+**Novelty assessment:** Pending.
+
+**Provisional counts (before abstract confirmation):**
+
+- Results screened: 20.
+- Unique papers: 19 if rank 14 is confirmed as a duplicate of rank 1;
+  18 if rank 9 is also confirmed as a version of rank 8.
+- A-graph candidates: 11 (ranks 1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 16).
+- Unclear: 6 (ranks 5, 7, 15, 17, 19, 20).
+- Exclude or probable exclusion: 2 (ranks 3, 18).
+
+**Priority papers for the extraction phase:**
+
+1. King et al. (2025/2026), arXiv:2509.16151 — generalizable graph-based
+   RL agents for automated cyber defense. Critical research relevance.
+2. Li et al. (2026), ACDZero — graph embeddings and tree-search-based
+   defensive policies. High relevance.
+3. Xu et al. (2025) — GNN-enhanced RL for network defense. High relevance.
+4. Shi et al. (2024/2025) — graph attention networks for autonomous
+   defensive policies. High relevance.
+5. Wang et al. (2025) — multi-agent graph-based defensive learning in
+   dynamic networks. High relevance.
+
+**King et al.: questions for full extraction.** Determine whether the
+authors experimentally evaluated generalization across:
+
+- Unseen network sizes.
+- Unseen topology families.
+- Unseen incident scenarios.
+- Different attacker policies.
+- Different network instances within the same topology family.
+
+If they already addressed Aegis's proposed research question, the
+question will need to be refined.
+
+### Q1 — Abstract-Based Screening Update
+
+#### Q1-R02 — Li et al. (2026)
+
+- Title: ACDZero: Graph-Embedding-Based Tree Search for Mastering Automated Cyber Defense.
+- Screening basis: Abstract.
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified within the first 20 results.
+- Evidence level: Pending full extraction.
+- Code: https://github.com/Skylanding/ACDZero
+
+**Inclusion rationale:** The paper combines GNN-based observation
+embeddings, learned action priors, policy distillation, and Monte Carlo
+Tree Search for autonomous cyber defense in CAGE Challenge 4.
+
+**Outstanding verification:** Exact RL training methodology and whether
+evaluation networks and adversary policies were held out during
+training.
+
+Do not assign A-general or Level G based solely on the reported
+diversity of evaluation environments.
+
+#### Q1-R06 — Jaber et al. (2025)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending full extraction.
+
+Rationale: The paper combines graph representations of
+critical infrastructure networks with reinforcement
+learning for adaptive defensive strategy optimization.
+
+Verification required: Identify the actual defensive
+action space, RL algorithm, simulation environment,
+experimental methodology, and evaluation metrics.
+
+#### Q1-R07 — Radha et al. (2025)
+
+- Screening decision: Unclear.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending light extraction.
+
+Rationale: The paper claims adaptive cybersecurity
+response using GNNs and RL. However, the reported
+evaluation focuses on classification metrics, including
+accuracy, precision, recall, and ROC-AUC.
+
+It is unclear whether the RL component selects
+operational defensive actions or optimizes threat
+classification.
+
+Do not exclude solely because of its FinTech domain
+or dataset-based evaluation.
+
+#### Q1-R08 — Shi et al. (2024)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph, A-general.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: Potential overlap with Q1-R09
+  and Q1-R04.
+- Evidence level: Pending full extraction.
+
+Rationale: The paper proposes Normalized
+Graph-Attention PPO (NGA-PPO) for autonomous network
+defense and evaluates it using YAWNING-TITAN.
+
+The abstract explicitly discusses robustness and
+generalization capabilities as network scenarios
+increase in complexity.
+
+Verification required:
+- Exact training and evaluation network configurations.
+- Whether network sizes were held out.
+- Whether topology families were held out.
+- Whether attacker policies were held out.
+- Relationship to Q1-R09 and Q1-R04.
+
+The generalization claim does not independently
+establish Level G.
+
+#### Q1-R09 — Shi et al. (2025)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: Potential extension of Q1-R08;
+  relationship to Q1-R04 also requires verification.
+- Evidence level: Pending full extraction.
+
+Rationale: The paper integrates Graph Attention
+Networks with DQN and PPO to produce GAT-DQN and
+GAT-PPO defensive agents evaluated in YAWNING-TITAN.
+
+The abstract reports improved robustness and
+performance as scenario complexity increases.
+
+Do not infer held-out generalization from these
+claims alone.
+
+The addition of GAT-DQN suggests possible substantive
+differences from Q1-R08. Do not automatically merge
+the papers based on shared authorship.
+
+#### Q1-R10 — Mou et al. (2026)
+
+- Screening decision: Include B.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending light extraction.
+
+Rationale: The paper proposes model-based graph
+reinforcement learning for defending electrical
+distribution systems against cyber-physical attacks.
+
+Its policy operates in a power-grid control domain,
+with evaluation focused on voltage violations,
+power losses, and operational resilience.
+
+Relevant adjacent research for graph-based policies,
+sample efficiency, and adversarial scenario training.
+
+The abstract claims scalability with network size,
+but evaluation across multiple network sizes is
+not established.
+
+#### Q1-R11 — Kumar et al. (2026)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending full extraction.
+
+Rationale: Adaptive NeuroDefense combines GNN-based
+attack representations with a DQN counter-agent
+that selects countermeasures, including affected-node
+isolation and service restoration.
+
+Verification required: Determine whether the
+defensive agent was actually implemented and evaluated
+in an interactive environment.
+
+Reported detection accuracy and response latency do
+not independently establish defensive policy quality.
+
+#### Q1-R12 — Wang et al. (2025)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract and search-result snippet.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending full extraction.
+
+Rationale: The paper proposes a multi-agent GNN
+architecture incorporating mission-phase context
+and graph-structured local observations.
+
+Evaluation uses CybORG CAGE Challenge 4, including
+dynamic topology transitions and multiple mission
+phases.
+
+Verification required:
+- Exact reinforcement learning algorithm.
+- Training and evaluation separation.
+- Whether topology transitions were previously unseen.
+- Whether generalization was explicitly evaluated.
+
+Dynamic topology transitions do not independently
+establish held-out topology generalization.
+
+#### Q1-R13 — Manohar and Reddy (2026)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending full extraction.
+
+Rationale: ZT-GNN-MARL combines graph-based threat
+representations with multi-agent reinforcement
+learning for automated zero-trust policy decisions.
+
+Defensive actions include micro-segmentation,
+quarantine, and step-up authentication.
+
+Verification required: Establish whether the MARL
+defensive policies were trained and experimentally
+evaluated, rather than only the threat detection
+component.
+
+The reported classification metrics do not establish
+the effectiveness of defensive actions.
+
+#### Q1-R14 — King et al. (2026)
+
+- Screening decision: Duplicate of Q1-R01.
+- Screening basis: Author list, title, and abstract.
+- From 2023 onward: Yes.
+- Duplicate check: Same underlying work strongly
+  supported by substantively identical abstracts
+  and identical author lists.
+- Count as separate unique paper: No.
+
+Rationale: Q1-R14 appears to be the conference
+publication of the Q1-R01 preprint.
+
+Retain one unique evidence record for King et al.
+
+Verify publication metadata and version completeness
+during extraction. Prefer the most complete version
+in accordance with the registered protocol.
+
+#### Q1-R15 — Kiranmai et al. (2025)
+
+- Screening decision: Excluded.
+- Exclusion reason: Detection-only RL application.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: N/A.
+
+Rationale: The RL component dynamically selects and
+weights classifiers to improve ransomware and malware
+detection.
+
+The abstract does not establish RL-based selection
+of operational network-defense actions.
+
+#### Q1-R16 — Fondo et al. (2026)
+
+- Screening decision: Include A.
+- Sub-tags: A-graph.
+- Screening basis: Abstract.
+- Publication status: Preprint.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending full extraction.
+
+Rationale: The paper combines GNN-based anomaly
+detection, GAN-based polymorphic attack simulation,
+and reinforcement learning-based mitigation.
+
+The abstract reports ablation studies involving
+the RL mitigation component.
+
+Verification required: Identify the actual mitigation
+actions, RL environment, policy training procedure,
+and defensive evaluation metrics.
+
+Classification accuracy and F1 scores alone do not
+establish effective autonomous defense.
+
+#### Q1-R17 — Addu (2024)
+
+- Screening decision: Unclear.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending light extraction.
+
+Rationale: The proposed system uses deep graph
+neural networks for adaptive threat detection.
+
+The abstract mentions reinforcement signals and
+adversarial feedback but does not establish an
+explicit reinforcement learning agent, action space,
+reward function, or defensive policy.
+
+Do not treat reinforcement signals alone as evidence
+of an RL-based autonomous defender.
+
+#### Q1-R18 — Mitra et al. (2024)
+
+- Screening decision: Excluded.
+- Exclusion reason: Secondary literature.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: N/A.
+- Retain for citation discovery: Yes.
+
+Rationale: The paper reviews GNN applications across
+the stages of the Lockheed Martin Cyber Kill Chain
+and discusses open research directions.
+
+The supplied abstract does not report an original
+RL-based defensive policy experiment.
+
+#### Q1-R19 — Zhang (2026)
+
+- Screening decision: Unclear.
+- Screening basis: Abstract.
+- From 2023 onward: Yes.
+- Duplicate check: No duplicate identified.
+- Evidence level: Pending light extraction.
+
+Rationale: The paper proposes a mathematical
+framework for dynamic attack graphs, adaptive
+threat propagation, defensive optimization, and
+recovery-aware stabilization.
+
+The abstract does not establish that the defensive
+optimization uses reinforcement learning.
+
+Verify whether an eligible RL component exists.
+
+#### Q1-R20 — Mark (2025)
+
+- Screening decision: Unclear.
+- Screening basis: Citation-only search result.
+- From 2023 onward: Yes, according to search metadata.
+- Duplicate check: No duplicate identified.
+- Evidence level: Unverified.
+
+Rationale: The title suggests a combination of
+DQN and GNN for network attack prediction.
+
+No primary-source abstract was supplied.
+
+Primary-source retrieval has not been established
+as successful or unsuccessful.
+
+Do not classify as Inaccessible until a retrieval
+attempt has been made and documented.
+
+### Q1 — Out-of-Scope Material
+
+An AI-generated summary was supplied for the
+entity-based reinforcement learning paper by
+Symes Thompson et al., appearing at rank 21.
+
+This result is outside the registered Q1 screening
+limit of 20 results.
+
+Do not include it in Q1 screening counts or use
+the AI-generated summary as primary evidence.
+
+The paper may be screened if encountered through
+a subsequent registered search or citation activity.
+
+### Q1 — Updated Disposition Counts
+
+| Disposition | Count |
+|---|---:|
+| Search results screened | 20 |
+| Category A | 10 |
+| Category B | 2 |
+| Excluded | 3 |
+| Unclear | 4 |
+| Inaccessible | 0 |
+| Duplicate records | 1 |
+| Total | 20 |
+
+Unique screened records after current deduplication: 19.
+
+Unique included papers: 12, subject to verification
+of remaining potential publication overlaps.
+
+All included papers are dated 2023 or later according
+to the supplied publication metadata.
+
+### Q1 — Outstanding Duplicate Checks
+
+- Q1-R01 and Q1-R14: Treat as one underlying work;
+  verify preferred publication version.
+- Q1-R08 and Q1-R09: Possible conference-to-journal
+  extension; compare substantive contributions.
+- Q1-R04, Q1-R08, and Q1-R09: Shared author group,
+  but different stated architectures or environments.
+  Do not merge without evidence.
+
+### Q1 — Extraction Priorities
+
+Highest priority:
+- King et al. (Q1-R01/R14).
+- Shi et al. (Q1-R08).
+- Li et al. (Q1-R02).
+- Xu et al. (Q1-R04).
+- Shi et al. (Q1-R09).
+- Wang et al. (Q1-R12).
+
+These papers appear especially relevant to the
+proposed graph-based autonomous cyber defense
+and generalization research question.
+
+Priority determines extraction order, not eligibility.
+
+All Category A papers remain subject to the registered
+full-extraction requirements.
+
+### Q1 — Saturation Observation
+
+Q1 identified new eligible and potentially relevant
+unresolved research.
+
+Saturation contribution: Reset consecutive no-new-
+evidence activity counter to zero.
+
+Nyberg et al. (2022) did not appear among the first
+20 results.
+
+### Q1 — Outstanding Administrative Fields
+
+- Platform: Google Scholar.
+- Query: As registered.
+- Actual OR syntax execution: Confirmed; used directly without separate variants.
+- Total platform-reported results: Pending.
+- Actual working time: Pending.
+- Completion timestamp: Pending.
+
+### Q1 — Administrative Corrections
+
+- OR syntax: Confirmed; used directly without separate variants.
+- Category A: 10 abstract-screened records (Q1-R02 confirmed from its
+  abstract after the disposition counts above were first recorded).
+- Category B: 2.
+- Excluded: 3.
+- Unclear: 4.
+- Duplicate: 1.
+- Inaccessible: 0.
+- Unique screened records: 19.
+- Unique included papers: 12, subject to remaining duplicate checks.
+
+### Q1 — Timing Record
+
+- Start: 2026-12-07 19:02:02 EST.
+- End: 2026-12-07 19:21:04 EST.
+- Elapsed time: 19m 02s.
+- Planned duration: 7m.
+- Schedule variance: +12m 02s.
+- Total platform-reported results: Not yet recorded.
+- R20 primary-source retrieval: Unresolved.
+- Documentation-only intervals excluded: None identified within
+  19:02:02–19:21:04; the full 19m 02s is counted as evidence-collection
+  time.
+- General discovery remaining at 19:21:04: 86m 11s.
+- General discovery cutoff (unchanged): 2026-12-07 20:47:15 EST.
+- Hard deadline (unchanged): 2026-12-07 21:02:15 EST.
+
+Q1 abstract screening is complete. Q1 remains administratively open
+until the total platform-reported result count and R20 retrieval
+status are recorded.
+
+### Q1 — Research Limitations
+
+Screening decisions are based on researcher-supplied
+abstracts and search metadata.
+
+Primary-source publication metadata, full methodology,
+experimental results, and publication relationships
+have not been independently verified.
+
+No evidence levels or research novelty conclusions
+are assigned from abstract claims alone.
+
+---
+
+## 6. Primary-Source Evidence
+
+### 6.1 Nyberg et al. (2022)
+
+**Title:** Cyber Threat Response Using Reinforcement Learning in Graph-Based Attack Simulations
+
+**DOI:** 10.1109/NOMS54207.2022.9789835
+
+**Primary source:** Published conference paper, retrieved through IEEE
+Xplore using NYU Libraries institutional access (see §5.2, N1d).
+
+**Independent technical reviewer verification:** Pending.
+
+#### Evidence Classification
+
+- Evidence category: A-graph.
+- Overall evidence level: I — Implemented.
+- GNN component evidence level: P — Proposed.
+- Unseen network sizes: No.
+- Unseen topology families: No.
+- Unseen incident scenarios: No.
+
+#### Claim-level evidence
+
+The following claims and locations were extracted by the researcher.
+They have not been independently verified by the technical reviewer.
+
+| Claim | Supporting location |
+|---|---|
+| PPO and DQN were implemented using Ray RLLib | Section II.B, p. 2; Section IV, p. 3 |
+| Defender observations consist of a Boolean vector of dimension Na + Ns | Section III.B, p. 2 |
+| GNN-based neighbourhood aggregation was proposed rather than implemented | Section VI, p. 4 |
+| Experimental graph dimensions were 17 assets, 100 attack steps and 10 flags | Section IV, p. 3; Figure 3, p. 4 |
+| Four training configurations were run using seeds [1, 2, 3] | Section IV, p. 3 |
+| Reported metrics were collected during training iterations | Section V, p. 3; Figure 3, p. 4 |
+| No separate held-out evaluation was reported | Researcher assessment of Sections IV–V and Figure 3 |
+| Proper defender baseline policies were missing | Section VI, pp. 3–4 |
+
+Verbatim quotation extracted by the researcher (Section VI, p. 4):
+
+> This may for example be done using graph neural networks (GNNs), to aggregate information about a neighborhood of nodes.
+
+**Interpretation:** the sentence describes GNN-based aggregation as a
+possible alternative to the implemented Boolean observation
+representation. It is a proposal, so the GNN component is Level P.
+
+#### Summary
+
+Nyberg et al. implemented and trained PPO and DQN defensive agents
+in a MAL-based attack graph simulation. The reported experiments use
+a graph with 17 assets, 100 attack steps and 10 flags.
+
+The implemented agents received a fixed-dimensional Boolean
+observation vector rather than a graph-structured observation.
+
+Reported metrics were collected during training across three random
+seeds. No separate held-out evaluation is reported.
+
+The paper demonstrates implemented reinforcement learning for
+defensive decision-making in a graph-based simulation. It does not
+demonstrate an implemented GNN-based defensive policy or its
+generalization.
+
+#### Graph identity across seeds
+
+The reported experimental graph dimensions are 17 assets, 100 attack
+steps and 10 flags. Whether the exact same graph instance was reused
+across all three random seeds remains unverified.
+
+This uncertainty does not change the overall Level I classification,
+because no separate held-out evaluation is reported.
+
+#### Observation noise
+
+The researcher extracted evidence that the observation representation
+incorporates noise affecting observations of attack-step states.
+
+The exact terminology used by the authors (TPR, FPR or FNR) and the
+interpretation of its numerical parameters have not been verified.
+This remains an outstanding verification item. The authors' wording
+should be quoted directly once verified.
+
+#### Generalization Assessment
+
+| Dimension | Tested? | Supporting evidence |
+|---|---|---|
+| Unseen network sizes | No | Sections IV–V report experiments with one graph size. |
+| Unseen topology families | No | No held-out topology-family evaluation is reported. |
+| Unseen incident scenarios | No | No separate evaluation on scenarios excluded from training is reported. |
+
+Random-seed variation and stochastic episode initialization do not
+independently establish generalization to unseen network
+configurations or incident scenarios.
+
+#### Limitations
+
+Author-stated:
+
+- (Author) Proper defender baseline policies were missing.
+- (Author) Observation-space scalability and realism.
+- (Author) Further analysis of observation-noise parameters is needed.
+
+Researcher-identified:
+
+- (Researcher) No separate held-out evaluation is reported.
+- (Researcher) Graph identity across random seeds is unverified.
+- (Researcher) The exact observation-noise terminology requires verification.
+
+#### Comparison With Palmer et al.
+
+The primary-source findings support the characterization of Nyberg
+et al. as proposing GNN-based neighbourhood aggregation for defensive
+decision-making.
+
+The distinction is that the authors implemented PPO and DQN using
+vector observations, while GNN-based aggregation remained a proposed
+alternative.
+
+#### Implications for Aegis
+
+The following concepts are established prior work:
+
+- Reinforcement learning for autonomous defensive decision-making.
+- Graph-based cyber defense simulation.
+- Balancing defensive effectiveness against asset availability.
+- Proposed use of GNNs for neighbourhood information aggregation.
+
+Observation noise in defensive decision-making is not listed here
+until its precise characterization in the paper is verified.
+
+Consequently, Aegis cannot claim novelty solely on the basis of
+combining graph representations, reinforcement learning and
+autonomous cyber defense.
+
+Nyberg et al. do not report implementing a GNN-based defensive
+policy or evaluating such a policy across unseen network sizes,
+topology families or incident scenarios.
+
+This observation identifies a direction for further literature
+investigation, not an established research gap.
+
+A research gap claim remains subject to the remaining fixed queries,
+citation tracking, unresolved evidence assessment and mandatory
+falsification searches.
+
+---
+
+## 7. Evidence Table
+
+| ID | Citation and primary-source link | Year/status | Category/sub-tags | Environment | Graph method | RL algorithm | Baselines | Metrics | Training/evaluation setup | Unseen sizes | Unseen families | Unseen scenarios | Evidence level | Stated limitations |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E01 | Nyberg et al., Cyber Threat Response Using Reinforcement Learning in Graph-Based Attack Simulations ([DOI](https://doi.org/10.1109/NOMS54207.2022.9789835)); retrieved via IEEE Xplore, NYU Libraries | 2022, published conference paper | A-graph | MAL-based attack graph simulation; 17 assets, 100 attack steps, 10 flags; graph identity across seeds unverified | Attack graph environment; fixed-dimensional Boolean observations (Na + Ns); GNN aggregation proposed only | PPO, DQN (Ray RLLib) | PPO/DQN comparison; no proper non-learning defender baseline | Compromised flags, cumulative return, enabled assets | Four training configurations; seeds [1, 2, 3]; metrics collected during training; no separate held-out evaluation reported | No | No | No | I; GNN component P | (Author) missing defender baselines; observation-space scalability and realism; further observation-noise analysis needed. (Researcher) no held-out evaluation; graph identity across seeds unverified; noise terminology unverified |
