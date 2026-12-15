@@ -4292,6 +4292,58 @@ novelty is not established, CG1 and CG2 remain unresolved, and the
 attached conditions apply. Outstanding F1 and F2 record documentation
 remains open. Phase 3 has not begun.
 
+### Phase 2 Documentation Closure (2026-12-14)
+
+#### F1 and F2 screening registers
+
+The researcher authorized completing both registers from the previously
+supplied results. The supplied material was checked again. It contains:
+
+- **F1:** Aggregate counts only, plus three identified records: F1-R07
+  and F1-R12 (possible duplicates of each other; titles not supplied),
+  F1-R09 (Ramamurthy & Dhir, Q4-R07) and Alshamrani (2025; record number
+  not supplied). The other individual F1 records were never supplied.
+- **F2:** Search-result metadata for records 1–10 and aggregate counts.
+  Records 11–20 and per-record decisions for records 1–10 (other than
+  Tyagi and Shukla) were never supplied.
+
+The missing records are marked **unrecorded**. Both registers remain
+**incomplete** and are not reconstructed. The aggregate counts stay as
+reported by the researcher.
+
+| Field | F1 | F2 |
+|---|---|---|
+| Records screened (reported) | 20 | 20 |
+| Individual records recorded | 3 identified | 10 (metadata only) |
+| Start and end times | Unrecorded | Unrecorded |
+| Total reported results | Unrecorded | Unrecorded |
+| Status | Incomplete | Incomplete |
+
+#### Research clock — confirmed timestamps
+
+| Timestamp | Basis |
+|---|---|
+| 2026-12-14 18:37:24 EST, resumption | Taken at resumption |
+| 18:47:09 EST, end of general discovery | Logged when discovery was stopped |
+| Activity log times | Times results were received, not researcher start or end times |
+| 18:57:27 EST, end of evidence collection | Accounting bound (time the documentation request was received); the actual stop was not reported |
+
+The recorded consumption of **143m 08s** uses that bound and is
+therefore an upper estimate. It does not exceed the 150-minute budget.
+Earlier sessions' clock records are unchanged.
+
+#### Closure review
+
+| Item | Status |
+|---|---|
+| OQ-001 | Resolved (2026-12-05; `oq-001-simulator-decision.md` §16; requirements note) |
+| OQ-002 | Resolved on a qualified basis (`04c3ac3`); requirements note added |
+| Pre-registered protocol (`6bd73b3`) | Unchanged; later definitions are dated amendments in §3 |
+| Novelty | Not established; no unsupported novelty claim found in this document, `docs/requirements.md` or `README.md` |
+| Saturation | Not achieved |
+| Limitations | Retained: coverage limitations (§5.3), unresolved register, verification register, incomplete F1 and F2 registers, AI-assisted provenance |
+| Phase 3 | Not begun; requires the researcher's explicit permission |
+
 ---
 
 ## 6. Primary-Source Evidence

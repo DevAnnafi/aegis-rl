@@ -283,6 +283,14 @@ The following questions must be investigated before their associated architectur
 
 **Resolution phase:** Literature review.
 
+**Resolution (2026-12-14):** Resolved on a qualified basis (commit `04c3ac3`). See *Proposed Qualified Resolution of OQ-002* in `docs/literature/oq-002-research-novelty.md`. No research gap or novelty was established: candidate gaps CG1 (joint generalization including held-out topology families) and CG2 (graph versus size-independent non-graph policies under equivalent training) remain unresolved. Aegis proceeds as a controlled experimental investigation, not a novelty claim, under five conditions:
+
+1. Any public description states that novelty was not established.
+2. Unresolved records are cited as limitations.
+3. AI-assisted provenance is disclosed for evidence not verified by the researcher.
+4. The adjacency confound is carried into Phase 3 as a design question.
+5. Phase 3 begins only with the researcher's separate explicit permission.
+
 ### OQ-003: Observation Model
 
 **Question:** Should the defender receive inspection-only security information, noisy security alerts or additional observable indicators?

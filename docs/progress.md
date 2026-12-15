@@ -317,3 +317,192 @@ None.
 ### Next assignment
 
 Awaiting permission to begin Phase 3 (Architecture).
+
+---
+
+## 2026-12-06 — Session 7
+
+**Phase:** 2 (Literature Review, OQ-002)
+
+### Assignment
+
+Pre-register the OQ-002 search protocol, then begin evidence collection.
+
+### Completed work
+
+- Search protocol written, revised after review and approved before any searching. Committed as `6bd73b3`.
+- Evidence collection began at 19:12:58 EST. Nyberg et al. (2022) was retrieved through NYU Libraries and recorded as E01 (28 min 54 s).
+
+### Tests and results
+
+None. E01: graph-based attack simulation with PPO and DQN; GNN only proposed; no held-out evaluation (evidence level I; GNN component P).
+
+### Technical decisions
+
+- Fixed queries, inclusion rules, evidence levels (P/I/V/G), a 150-minute budget with a protected 15-minute falsification reserve, and mandatory citation tracking were all set before searching.
+
+### Provenance
+
+E01 was later recorded (2026-12-14) as AI-assisted extraction with targeted researcher verification of key findings.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Pre-registration fixes the rules before results can influence them.
+- Combining GNNs and RL is not novel by itself.
+
+### Next assignment
+
+Q1 screening.
+
+---
+
+## 2026-12-07 — Session 8
+
+**Phase:** 2 (Literature Review, OQ-002)
+
+### Assignment
+
+Run and screen fixed query Q1.
+
+### Completed work
+
+- Q1 screened (20 records, 19:02:02–19:21:04 EST): 10 Include A, 2 Include B, 4 Unclear, 3 Excluded, 1 duplicate. Committed as `e9fc5d7`.
+
+### Tests and results
+
+None. King et al. (2025) identified as the highest-priority threat to novelty.
+
+### Provenance
+
+Screening decisions were supplied by the researcher. Whether AI tools assisted Q1 screening is not recorded.
+
+### Blockers
+
+None.
+
+### Next assignment
+
+Q2.
+
+---
+
+## 2026-12-08 — Session 9
+
+**Phase:** 2 (Literature Review, OQ-002)
+
+### Assignment
+
+Run and screen Q2.
+
+### Completed work
+
+- Q2 screened (20 records, 17:13:17–17:37:00 EST). Sandoval et al. and Chen et al. identified as reporting generalization to unseen network sizes or structures. Committed as `bd8b91b`.
+- Time-allocation decision recorded: breadth (all six queries) before depth (extraction).
+
+### Provenance
+
+As for Session 8; AI assistance is not recorded.
+
+### Blockers
+
+None.
+
+### Next assignment
+
+Q3–Q6.
+
+---
+
+## 2026-12-10 — Session 10
+
+**Phase:** 2 (Literature Review, OQ-002)
+
+### Assignment
+
+Complete Q3–Q6, priority extraction and forward-citation tracking.
+
+### Completed work
+
+- Q3–Q6 screened; all six fixed queries complete (120 records).
+- Full-text records: E03 Sandoval, E04 Chen, E05 Nyberg and Johnson (found through Chen's references).
+- FC1 (Nyberg forward citations, 20 of ~20) and FC2 (Janisch forward citations, 20 of ~82).
+- E02 King, E06 Molina-Markham and E07 Symes Thompson analyzed, but not entered at the time.
+- Evidence collection paused at 19:56 EST after an audit found the record behind the work. Committed as `32c2a1e`.
+
+### Provenance
+
+- E03, E04, E05: AI-assisted extraction with targeted researcher verification of key findings (recorded 2026-12-14).
+- E02, E06, E07 and FC2 screening: AI-assisted; not verified by the researcher at the time.
+
+### Blockers
+
+The document fell behind the research; resolved by pausing and recovering the record.
+
+### Lessons and concepts learned
+
+- Record each activity as it happens; reconstructing it later is error-prone.
+- AI-assisted extraction must be labelled as such, separately from researcher verification.
+- "Unseen sizes", "unseen topology families" and "unseen attackers" are different claims.
+
+### Next assignment
+
+Documentation recovery.
+
+---
+
+## 2026-12-14 — Session 11
+
+**Phase:** 2 (Literature Review, closing OQ-002)
+
+### Assignment
+
+Recover the remaining records, fix the methodology, run the falsification searches and resolve OQ-002.
+
+### Completed work
+
+- E06 and E07 entered; provenance recorded for every evidence record.
+- Definitions added as dated post-registration amendments: topology family, withheld attacker policy, equivalent training conditions. Already-answered condition approved. Falsification queries F1 and F2 registered and committed before execution (`9aeceee`).
+- Final session (resumed 18:37:24 EST): key findings for E02, E04 and E07 located in the PDFs by the researcher; E06 update and E08 Dudman & Bull, E09 Silva, E10 Ramamurthy & Dhir examined with AI assistance; F1 and F2 run.
+- OQ-002 resolved on a qualified basis (`04c3ac3`). Research clock: 143 min 08 s of 150 used (upper estimate).
+
+### Tests and results
+
+None. Main findings:
+
+- E05 already tests unseen sizes together with a withheld attacker, within one network structure; specialized MLPs outperformed MPNNs.
+- No examined record establishes a held-out distinct topology family (CG1) or a graph versus size-independent non-graph comparison under equivalent training (CG2).
+- E04 and E10 contain partially controlled graph versus non-graph comparisons.
+
+### Technical decisions
+
+- **OQ-002 resolved on a qualified basis.** Novelty not established; CG1 and CG2 unresolved; CG3 set aside. Aegis proceeds as a controlled experimental investigation under five conditions (recorded in `docs/requirements.md`).
+
+### Provenance
+
+- Researcher-led: protocol, definitions, query design, all decisions, and the E02, E04 and E07 checks in this session.
+- AI-assisted, not verified by the researcher: E02, E06 and E07 extractions; E08–E10; F1 and F2 screening; the Subramanian & Martin retrieval attempt.
+
+### Limitations
+
+- 22 Include A records lack full extraction; 3 Include B and 66 unresolved records lack light extraction.
+- F1 and F2 registers are incomplete; their times and result totals are unrecorded.
+- Subramanian & Martin (2026) was not retrieved and may conflict with CG2.
+- Search saturation was not achieved.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- A search that finds nothing does not prove that nothing exists.
+- Defining terms (such as "topology family") before falsifying keeps the test honest.
+- A negative literature result can still support a useful, clearly scoped experiment.
+
+### Next assignment
+
+Awaiting permission to begin Phase 3 (Architecture). The first design question is the adjacency confound.
