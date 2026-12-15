@@ -1707,6 +1707,61 @@ Execution rules:
 These limitations restrict the strength of any research-gap or novelty
 conclusion.
 
+#### Final research session (2026-12-14)
+
+- Resumed: 2026-12-14 18:37:24 EST, from commit `9aeceee`.
+- Planned schedule at resumption (historical): E04 to 18:41:24; E07 to
+  18:45:24; E02 to 18:49:19 (discovery cutoff); F1 to 18:56:49; F2 to
+  19:04:19 (hard deadline).
+
+Activity log. Times are when each result was received and logged by the
+reviewer; the researcher's own start and end times were not reported.
+
+| Logged | Activity | Provenance |
+|---|---|---|
+| 18:39:32 | E04 verification (V7) | Located by researcher |
+| 18:40:55 | E07 verification (V1, V3, V4) | Located by researcher |
+| 18:42:13 | E02 verification (V8) | Located by researcher |
+| 18:45:21 | E06 update (V9); Dudman & Bull, E08 (V10) | AI-assisted |
+| 18:47:09 | Silva, E09 (V11); general discovery stopped | AI-assisted (HTML) |
+| 18:48:02 | F1 screening counts | AI-assisted |
+| 18:51:12 | Ramamurthy & Dhir, E10 | AI-assisted |
+| 18:53:28 | F2 first 10 results | Supplied by researcher |
+| 18:54:35 | F2 counts; Subramanian & Martin retrieval not successful | AI-assisted |
+| 18:57:27 | Documentation request received; evidence collection ended | — |
+
+Schedule changes (separate from the historical plan):
+
+- General discovery stopped at 18:47:09, before the 18:49:19 cutoff, by
+  the reviewer's recommendation. 2m 10s of discovery time was unused.
+- Falsification began at 18:47:09. Ramamurthy & Dhir and Subramanian &
+  Martin were examined as falsification evidence.
+- The exact end of evidence collection was not reported. It is charged
+  conservatively to 18:57:27, when the documentation request was
+  received.
+
+Research clock:
+
+| | Time |
+|---|---:|
+| Consumed before session | 123m 05s |
+| General discovery (18:37:24–18:47:09) | 9m 45s |
+| Falsification (18:47:09–18:57:27, conservative) | 10m 18s |
+| **Total consumed** | **143m 08s** |
+| Unused general discovery (cutoff passed) | 2m 10s |
+| Unused falsification reserve | 4m 42s |
+| Total budget | 150m 00s |
+
+- Status: **Evidence collection ended.** The 150-minute limit was not
+  exceeded.
+
+Outstanding documentation (no clock time):
+
+1. The 20 F1 records and F2 records 11–20 (per-record decisions).
+2. F1 and F2 start and end times and total reported results.
+3. Per-record decisions for F2 records 1–10.
+4. Researcher approval of the proposed qualified resolution.
+
 ### Q1 — Preliminary Screening
 
 **Status:** Preliminary. Decisions are based on titles and search-result
@@ -4065,6 +4120,178 @@ Supersedes "has not yet been written" above. Status: Proposed.
   Proposed" above. Its terms are defined in §3, *Post-registration
   amendments*.
 
+### Falsification Searches F1–F2 (executed 2026-12-14)
+
+Queries as registered in §5.3, *Targeted falsification plan*.
+
+#### F1 — CG1
+
+- Executed: 2026-12-14, within the falsification interval that began at
+  18:47:09 EST. Exact start and end times: Not reported.
+- Platform: Google Scholar; 2019–2026; default relevance.
+- Total reported results: Not reported.
+- Records screened: 20.
+- Provenance: AI-assisted screening using supplied Google Scholar
+  snippets. Full-text findings are not established by this screening.
+
+Provisional counts reported by the researcher:
+
+| Duplicate | Include A-general | Include B | Unclear | Excluded | Inaccessible | Total |
+|---:|---:|---:|---:|---:|---:|---:|
+| 14 | 1 | 2 | 2 | 1 | 0 established | 20 |
+
+- Possible duplicate: F1-R12 of F1-R07, pending version confirmation.
+- F1-R09: Ramamurthy & Dhir (2025), duplicate of Q4-R07; examined as E10.
+- Alshamrani (2025), *Federated Hierarchical MARL for Zero-Shot Cyber
+  Defense*: flagged as secondary priority; not examined. Unresolved.
+- **The 20 individual F1 records have not been supplied and are not
+  recorded.** The F1 record is incomplete until they are.
+
+#### F2 — CG2
+
+- Executed: 2026-12-14, after F1. Exact start and end times: Not
+  reported.
+- Platform: Google Scholar; 2019–2026; default relevance.
+- Total reported results: Not reported.
+- Records screened: 20.
+- Provenance: All 20 results were supplied to ChatGPT and screened
+  (AI-assisted). Independent researcher verification: Not performed.
+
+Provisional counts reported by the researcher:
+
+| Duplicate | Include A | Include B | Unclear | Excluded | Inaccessible | Total |
+|---:|---:|---:|---:|---:|---:|---:|
+| 9 | 0 | 0 | 11 | 0 | 0 confirmed | 20 |
+
+First 10 records as supplied (search-result metadata only). Per-record
+decisions were not supplied, except Tyagi and Shukla, which are retained
+as Unclear pending confirmation of detection-only scope.
+
+| ID | Title | Authors, venue, year | Decision |
+|---|---|---|---|
+| F2-R01 | Scalable Proactive Cyber Threat Forecasting Architecture Using Self-Supervised Learning and Reinforcement-Driven Decision Policies | K Sivaraman - 2026 International Conference on Computing …, 2026 - ieeexplore.ieee.org | Not recorded |
+| F2-R02 | Next-Generation Cyber Defense: Transformer-Based AI for Threat Detection and Autonomous Response in Dynamic Environments | G OIse - 2025 - assets-eu.researchsquare.com | Not recorded |
+| F2-R03 | Graph Attention and Deep Reinforcement Learning-based Adaptive Threat Intelligence Framework for Robust AI Malware Detection | NK Tyagi, P Sudeshna, M Meena… - 2026 4th …, 2026 - ieeexplore.ieee.org | Unclear (researcher) |
+| F2-R04 | Scalable hierarchical federated graph-transformer architecture for efficient multi-modal intrusion detection in 6G UAV-assisted vehicular IoT | KH Alnafisah, AM Almutairi, A Ibraheem, A Almutawa… - Scientific Reports, 2026 - nature.com | Not recorded |
+| F2-R05 | Use of graph neural networks in aiding defensive cyber operations | S Mitra, T Chakraborty, S Neupane, A Piplai… - arXiv preprint arXiv …, 2024 - arxiv.org | Not recorded |
+| F2-R06 | Machine Learning for Semi-Autonomous Cybersecurity Operations: From Anomaly Detection to Threat Response | Y Kim - 2026 - diva-portal.org | Not recorded |
+| F2-R07 | Graph-ReCoN: A Graph-Based Framework for Induced Relational Context in Model-Free Reinforcement Learning | NB Williams - 2026 - search.proquest.com | Not recorded |
+| F2-R08 | Adaptive Cyber Defense Using Dynamic Attack Graphs and Graph Neural Networks | BT Zhang - 2026 - elarispublications.com | Not recorded |
+| F2-R09 | Deep Reinforcement Learning-Based Adaptive Cyber Defense for Dynamic Threat Detection and Automated Security Response | N Subramanian, S Martin - 2026 - researchgate.net | Not recorded |
+| F2-R10 | Deep neural network-based cyber-attack avoidance system with hybrid optimization: PK Shukla and R. Agarwal | PK Shukla, R Agarwal - The Journal of Supercomputing, 2026 - Springer | Unclear (researcher) |
+
+- **Records 11–20 have not been supplied and are not recorded.**
+- F2-R09, Subramanian & Martin (2026), corresponds to Q4-R16 (Unclear).
+
+#### Subramanian & Martin (2026) — retrieval
+
+- Snippet: compares "recurrent, and transformer-based policy encoders"
+  and reports that "Graph neural network integration further enhanced
+  policy state representation".
+- Retrieval: AI-assisted retrieval did not obtain the exact primary
+  source. A researcher retrieval attempt is not recorded.
+- Controlled GNN/Transformer comparison, matched training, size
+  independence and an interactive defensive RL environment: all
+  Unverified. Section and page references: Unavailable.
+- Status: **Unresolved; potentially conflicting with CG2.** Under §2.9.3
+  it can be registered as Inaccessible only after a documented retrieval
+  attempt fails.
+
+### Final Candidate Gap Assessment (2026-12-14)
+
+Supersedes the 2026-12-14 reassessment where they differ.
+
+| Record | Unseen sizes | Distinct families | Withheld attacker | Joint | Graph vs size-independent non-graph |
+|---|---|---|---|---|---|
+| E02 | Yes | Not established | Yes (Figure 5); sleepy = variant | No (separate) | Not established |
+| E03 | Yes | Not established | No | No | No |
+| E04 | Yes | Not established | No | No | Partially controlled; size independence not established |
+| E05 | Yes | Not established | Yes | Sizes and attacker | No (size-specific MLPs) |
+| E06 | Not established | Not specified | Variant (DoS vs DDoS) | No | No GNN |
+| E07 | Yes | No | No | No | No GNN |
+| E08 | No held-out networks | No | Not stated | No | No |
+| E09 | Unverified | No (seeds) | Not formally held out | No (separate) | No |
+| E10 | Unverified | Not established | Yes | No (separate) | Partially controlled |
+
+**CG1 — Narrowed, unresolved.** E05 jointly evaluates held-out sizes and a
+withheld attacker within one structure. No examined record establishes a
+held-out distinct topology family, alone or jointly. Potentially
+conflicting and unexamined: Alshamrani (2025, F1); the unrecorded F1
+records; 22 unextracted Include A records; the unresolved register.
+Falsification search F1 was executed but its record is incomplete.
+
+**CG2 — Narrowed, unresolved.** E04 and E10 contain partially controlled
+graph versus non-graph comparisons; E07 and E06 contain size-independent
+non-graph policies without a GNN comparison. No examined record
+establishes a graph versus size-independent non-graph comparison under
+equivalent training conditions. Potentially conflicting and
+unexamined: Subramanian & Martin (2026); the unrecorded F2 records.
+Falsification search F2 was executed but its record is incomplete.
+
+**CG3 — Outside the current research scope.**
+
+Search saturation: **Not achieved.** Research novelty: **Not established.**
+
+### Proposed Qualified Resolution of OQ-002 (2026-12-14)
+
+**Status: Proposed. Pending researcher approval.** OQ-002 is not resolved
+until approved.
+
+**Finding.** The reviewed literature does not support a claim that Aegis
+is novel. Graph-based defensive RL, zero-shot transfer to unseen network
+sizes, withheld-attacker evaluation, and their pairwise combination
+(E05) all have prior work. Two candidate gaps remain unresolved rather
+than established, and coverage limitations are recorded in §5.3.
+
+**Resolution.** Aegis proceeds as a **controlled experimental
+investigation**, not a novelty claim. It does not claim to be the first
+work on any question. Its contribution is a controlled, reproducible
+evaluation that the reviewed work does not provide in one study.
+
+**Research question (proposed).**
+
+> Under equivalent training conditions, how does a graph-based defensive
+> RL policy compare with a size-independent non-graph policy when
+> evaluated zero-shot on network sizes, topology families and attacker
+> policies that were excluded from training?
+
+- Terms are as defined in §3, *Post-registration amendments*.
+- The approved already-answered condition applies. If later evidence
+  meets it, the question is reframed as a replication.
+- The result is informative whichever architecture performs better.
+
+**Positioning against prior work.**
+
+- E05: joint held-out sizes and attacker within one CAGE-2 structure;
+  specialized MLPs outperformed MPNNs.
+- E02, E03, E04, E09, E10: generalization along single dimensions or in
+  separate experiments.
+- E07: size-independent entity-based Transformer, without a GNN
+  comparison.
+- E04, E10: partially controlled graph versus non-graph comparisons.
+
+**Conditions attached to the resolution.**
+
+1. Any public description states that novelty was not established.
+2. Unresolved records (Subramanian & Martin, Alshamrani, unrecorded F1
+   and F2 records, 22 unextracted Include A records and the unresolved
+   register) are cited as limitations.
+3. AI-assisted provenance is disclosed for all evidence not verified by
+   the researcher.
+4. The adjacency confound noted under CG2 is carried into Phase 3 as a
+   design question, not resolved here.
+5. Phase 3 begins only with the researcher's separate explicit
+   permission.
+
+`docs/requirements.md` is not changed by this proposal.
+
+**Approval (2026-12-14).** The researcher approved this qualified
+resolution as written. This supersedes "Status: Proposed. Pending
+researcher approval" above. **OQ-002 is resolved on a qualified basis:**
+novelty is not established, CG1 and CG2 remain unresolved, and the
+attached conditions apply. Outstanding F1 and F2 record documentation
+remains open. Phase 3 has not begun.
+
 ---
 
 ## 6. Primary-Source Evidence
@@ -5399,6 +5626,36 @@ CG1 and CG2 remain unresolved.
 - E06 documentation recovery: **Complete.**
 - Not counted as a new publication discovery (FC1-R15).
 
+#### E06 — Updated generalization assessment (2026-12-14 session)
+
+Provenance: AI-assisted source inspection. Independent researcher verification: Not performed.
+
+#### Training Network Sizes & Topologies vs. 200-Host Evaluation
+
+* **Dynamic Training (Curriculum):** Across curriculum levels 0 to 45, the maximum number of subnets scales from **2** (at level 0) up to **5** (from level 3 onward), and the maximum hosts per subnet scales linearly from **5** (at level 0) up to **40** (from level 35 onward), sampling values between the level-0 minimum and the current level's maximum. At the highest curriculum levels (levels 35–45), the maximum network size reaches **5 subnets × 40 hosts per subnet = 200 hosts** (matching the 200-host evaluation scale).
+* **Goal-Curriculum / Uniformly Sampled Comparison (§4.3):** For the 11-goal comparison where parameters were sampled uniformly at random from consistent sets, networks had **2 to 5 subnets** with **5 to 20 hosts per subnet** (i.e., **10 to 100 hosts** total).
+* **Fixed Training Baseline (§4.1 & §4.2):** Fixed task selection keeps the task definition constant throughout training using a task representative of the testing task (the 200-host network).
+* **Network Topology Details:** Aside from parameterizing networks by the **number of subnets** and the **number of hosts per subnet** (plus initial host connectivity/packet forwarding rules in $I$ and gray/red traffic configurations), the paper does not specify named graph topology families (e.g., Erdős–Rényi, star, or hierarchical enterprise templates).
+
+
+
+#### Multi-Attacker or Distributed DoS (DDoS) in Training Tasks
+
+* **Distributed DoS (DDoS):** **Yes.** In **§3.2** and **§4.4**, the paper explicitly lists **DDoS** (alongside Exfiltration, Ransomware, and DoS) as one of the four red-agent attack goals/TTPs used to define training tasks (with **§4.2** noting that for the DoS generalization experiment specifically, a single-attacker **DoS** task was held out of dynamic training while other TTPs were included).
+* **Multi-Attacker:** The task representation $N = (I, \{\pi_{g_i}\}, \{\pi_{r_j}\}, f)$ formally allows a set of red-agent policies $\{\pi_{r_j}\}$ and tracks multiple initially compromised hosts ("number of RATs"), and DDoS is included in the training TTP set; however, the paper does not specify multi-agent/coordinated multi-attacker setups in the experimental descriptions (referring instead to "a red agent" / "red agent id" in the evaluation plots).
+
+Assessment (V9):
+
+- Held-out network sizes: **Not established.** Dynamic training reaches
+  200 hosts, the evaluation size.
+- Withheld attacker: The single-attacker DoS task was held out, but DDoS
+  was among the training goals. Under the approved definition this is
+  provisionally a **policy-variant shift**, not a distinct attacker
+  strategy. The earlier "Yes (G)" attacker rating is retained as
+  recorded but is **weakened**.
+- Topology families: Not specified by the paper. Not established.
+- E06 does not conflict with CG1 or CG2 as currently scoped.
+
 ### E07 — Symes Thompson et al. (2024)
 
 Documentation recovery (entered 2026-12-14 from existing notes while the
@@ -5894,6 +6151,296 @@ specific finding without researcher confirmation.
 - E07 documentation recovery: **Complete.**
 - Not counted as a new publication discovery.
 
+#### E07 — Verification update (2026-12-14 session)
+
+Located in the primary-source PDF by the researcher (V1, V3, V4):
+
+- V3: No GNN baseline is compared experimentally. GNN and message
+  passing are mentioned only in §1, §2.1, §5.3 and §7/§7.1.1 (PDF pp. 2,
+  8, 10 / printed pp. 57, 63, 65). Experiments compare RogueNet and a
+  Stable-Baselines3 MLP PPO policy (§6, §6.1, §6.2, Table 1; PDF pp. 8–10
+  / printed pp. 63–65).
+- V4: Both policies were trained on the same network settings (10-, 20-
+  and 40-node Erdős–Rényi; Static and Random; 3 seeds; 36 policies) and
+  the same step budget (§6.1, PDF p. 8 / printed p. 63). Use of identical
+  graph instances is not shown. The two use different PPO
+  implementations. Only the Transformer policies were tested on unseen
+  sizes, because the fixed-input MLP cannot accept other sizes.
+- V1: §6.1 states 10,000,000 total environment steps, and Figure 2's
+  x-axis runs to 1.0 × 10^7 (PDF p. 9 / printed p. 64). The stated
+  10,000 episodes × 100 steps equals 1,000,000, so the source remains
+  internally inconsistent. 10 million steps is better supported; the
+  episode count is the likely error. V1 stays open as a reporting
+  discrepancy.
+
+Assessment: E07 has no GNN comparison and does not conflict with CG2. Its
+architecture comparison is partially controlled.
+
+#### E02 — Verification update (2026-12-14 session)
+
+Located in the primary-source PDF by the researcher (V8):
+
+- Figure 5 (§5.2): Blue agents trained against one red agent (B-Line or
+  Meander, or both in the baseline) and tested against both. The text
+  refers to "our models" without naming the variants in the chart.
+- Figure 4 (§5.2): The text evaluates "our transductive model and the
+  CardiffUni model" against Sleepy-Meander and Sleepy-B-Line. Evaluation
+  of the inductive policies against sleepy attackers is not stated.
+- Host additions and removals (§5.2, Figure 7): Evaluated with parameters
+  learned in the default CC2 environment, where training sampled B-Line
+  and Meander with equal probability. **No attacker was withheld in these
+  experiments.**
+- CAGE-4 (§5.3, Appendix C): Nothing is stated as held out.
+
+Assessment: E02 tests sizes and attackers in **separate** experiments.
+Under the approved withheld-attacker definition, the sleepy attackers are
+a policy-variant shift; B-Line versus Meander in Figure 5 is the
+withheld-policy evidence. E02 does not establish joint generalization.
+
+#### E04 — Verification update (2026-12-14 session)
+
+Located in the primary-source PDF by the researcher (V7):
+
+- PPO size handling (§III.C, PDF p. 6 / printed p. 764): Not stated. PPO
+  uses a flattened state vector. No padding, maximum dimension or
+  retraining across S1–S7 is mentioned, and the paper does not say
+  whether one PPO policy or one per size was used.
+- Training networks (§III.A.4 and §III.B, PDF p. 5 / printed p. 763):
+  PPO, MPNN, GAT and GATv2 were trained on S4. GATv2-MTL was trained on
+  S4, S8, S9 and S10 (§III.A.2, PDF p. 4 / printed p. 762; Table II).
+
+Assessment: E04 compares graph and flattened non-graph policies trained
+on the same network (S4). Size independence of the flattened PPO is not
+established, so it is a **partially controlled** comparison under the
+approved definition. That one PPO policy was evaluated across sizes is
+an inference, not a stated fact.
+
+### E08 — Dudman & Bull (2025)
+
+- Screening ID: Q3-R07 (not a new discovery).
+- Title: Towards a Generalisable Cyber Defence Agent for Real-World
+  Computer Networks.
+- Source: https://arxiv.org/abs/2511.09114
+- Category: A-graph, A-general.
+- Provenance: AI-assisted source inspection (2026-12-14). Independent
+  researcher verification: Not performed.
+
+#### Trained vs. Tested & Held-Out Networks
+
+* **Training and Testing Environment:** TERLA was trained and evaluated in **CAGE Challenge 4 (CC4)** across its five defended network segments (two 16-host segments in Deployed Network A, two 16-host segments in Deployed Network B, and one 48-host segment across three 16-host subnets in the HQ and Public Services Network, with varying active hosts per episode).
+
+
+* **Separate vs. Single TERLA Deployment:** Two setups were tested—**separate TERLA agents** (one per segment) and a **single TERLA agent** deployed multiple times across the segments to demonstrate size/topology transfer without retraining.
+
+
+* **Were test networks left out of training?** **No**—the paper does not split CC4 into disjoint held-out test networks; both training and evaluation run on the CC4 segments (with active host counts varying between episodes, and observation padding enabled during single-agent training for RLlib batching but disabled during evaluation).
+
+
+* *(§IV, §IV-E footnote 9, §V, §V-A, §V-B; PDF pages 4, 7–9 / printed pages 4, 7–9)*
+
+
+
+#### Test Network Construction Rule vs. CAGE-4 Segments
+
+* The evaluated networks **are the CC4 network segments themselves** (Deployed Network A, Deployed Network B, and HQ and Public Services Network), rather than a separate synthetic topology-generation rule. Within CC4, the number of active hosts in each subnet varies between episodes (causing some actions in the fixed CC4 space to be invalid).
+
+
+* *(§IV, §V, §V-B; PDF pages 4, 7–9 / printed pages 4, 7–9)*
+
+
+
+#### Was Any Attacker Withheld?
+
+* **Not stated / not found in time** as a held-out attacker—the paper describes CC4's red agent behavior generally (starting in the unguarded Contractor Network with additional red agents activating once a foothold is achieved so compromised subnets can be attacked simultaneously later in an episode), without specifying a withheld test attacker.
+
+
+* *(§IV, §V; PDF pages 4, 7–8 / printed pages 4, 7–8)*
+
+
+
+#### Non-Graph Baseline Handling Any Size?
+
+* **No.** The baselines evaluated are **vanilla PPO** (MLP-based, sized to fixed observation/action spaces), **PPO with action waiting and reward shaping**, **random agents**, and **sleep (no-op) agents**—none of which is a non-graph architecture designed to handle arbitrary network sizes natively.
+
+
+* *(§II, §V, §V-A, §V-B, Table V; PDF pages 2, 7–9 / printed pages 2, 7–9)*
+
+#### Assessment
+
+- Held-out networks: **None.** Training and evaluation use the CAGE-4
+  segments.
+- Distinct topology families: Not established.
+- Withheld attacker: Not stated.
+- Size-independent non-graph baseline: None.
+- Evidence level: I for graph-based defensive RL. Transfer of one agent
+  across segments of different sizes is reported, but without a
+  train/test split it is not classified as G under §2.8.
+- Does not falsify CG1 or CG2.
+
+### E09 — Silva (2026)
+
+- Screening ID: Q2-R07 (not a new discovery).
+- Title: Safety-Contract Graph Multi-Agent Reinforcement Learning for
+  Autonomous Network Security Response.
+- Source: https://arxiv.org/abs/2606.13832 (v1).
+- Category: A-graph; provisional A-general.
+- Provenance: AI-assisted inspection of the primary-source HTML.
+  PDF page numbers not verified. Independent researcher verification:
+  Not confirmed.
+
+#### Findings
+
+- §7.6: Five training topology seeds and five unseen
+  topology seeds are specified, with different host
+  counts.
+- Exact held-out network sizes remain unverified.
+- Distinct topology families are not established.
+- Topology stress tests retain the finite-state Red
+  process.
+- §3.2 and §8.6: Adaptive Red PPO is evaluated against
+  frozen defender policies for 20 updates.
+- Formal held-out Red-policy evaluation remains
+  future work.
+- Topology and adaptive-attacker stress tests are
+  conducted separately.
+- Joint three-dimensional generalization is not
+  established.
+- CG1 remains unresolved.
+
+#### Assessment
+
+- Unseen topology seeds with different host counts are tested (§7.6).
+  Under the approved definition, new seeds of the same generator are not
+  a distinct topology family.
+- The adaptive Red PPO is evaluated against frozen defenders, but formal
+  held-out Red-policy evaluation is future work.
+- Topology and attacker tests are separate. Joint evaluation is not
+  established.
+- Provisional evidence level: G (unseen topology seeds), subject to
+  verification of held-out sizes.
+- Does not falsify CG1.
+
+### E10 — Ramamurthy & Dhir (2025)
+
+Title: General Autonomous Cybersecurity Defense:
+Learning Robust Policies for Dynamic Topologies
+and Diverse Attackers
+
+Source: https://arxiv.org/abs/2506.22706
+Version: v1, June 28, 2025
+Discovery: Q4-R07; F1-R09
+Category: A-graph/A-general
+Evidence level: G
+Provenance: AI-assisted primary-source PDF extraction
+Researcher verification: Not confirmed
+
+#### Methodology
+
+- Modified CybORG CAGE-2.
+- Procedural scenario generator.
+- MPNN and Graphormer architectures.
+- PPO with optimal transport.
+- Seven features per graph node.
+- Mean pooling.
+- Learned host and action selection.
+- Standard training budget: 2 million timesteps.
+- Maximum episode length: 100 steps.
+- M3 uses a pretrained, frozen graph encoder.
+
+Sources: §4.1–4.5, pp. 4–8.
+
+#### Experimental evidence
+
+1. Network scalability (§5.1, p. 9):
+   Models trained across configurations containing
+   4–1024 procedurally generated topologies.
+   This does not establish distinct held-out
+   topology families.
+
+2. Large-network evaluation (§5.3, pp. 9–10):
+   M3 evaluated on 1000 hosts across 10 subnets.
+   50 episodes per attacker.
+   Meander: -2.40 ± 5.65.
+   B-Line: -50.77 ± 20.45.
+   Exact training size exclusion remains unverified.
+
+3. Withheld attackers (§5.4, p. 10, Table 3):
+   Meander training / B-Line evaluation:
+   -15.93 ± 5.24.
+   B-Line training / Meander evaluation:
+   -20.76 ± 14.52.
+   Establishes cross-attacker evaluation.
+
+4. GNN comparison (§5.5, pp. 10–11):
+   M3 fine-tuned on seven evaluation environments
+   containing 10–16 hosts.
+   MPNN baseline trained for 800,000 timesteps.
+   M3 trained for 2 million timesteps plus pretraining.
+   Not a matched zero-shot comparison.
+
+5. Non-graph comparison (§5.6, pp. 10–11):
+   GACD and Cardiff PPO trained for 2 million steps.
+   GACD trained against both attackers.
+   Separate Cardiff PPO policies trained per attacker.
+   Evaluation uses a fixed 13-host network with
+   randomized node ordering.
+   Size independence of Cardiff PPO not established.
+
+6. Within-episode topology changes (§5.7, pp. 10–11):
+   M1 trained on eight topologies.
+   Evaluation switches from vanilla CAGE-2 to one
+   of the trained topologies.
+   1000 evaluation episodes of 100 steps.
+   Does not establish unseen-family adaptation.
+
+#### Generalization classification
+
+- Held-out instances: Unverified.
+- Held-out sizes: Unverified.
+- Held-out topology families: Not established.
+- Withheld attacker policies: Yes (G).
+- Joint three-dimensional generalization:
+  Not established.
+- Size-independent non-graph comparator:
+  Not established.
+- Equivalent training conditions: Partial.
+
+#### Limitations
+
+- Training size range for the 1000-host evaluation
+  remains unverified.
+- Distinct topology-family exclusion not demonstrated.
+- Separate size and attacker experiments.
+- Unequal training budgets in the MPNN comparison.
+- Different attacker distributions in the PPO comparison.
+- Independent training seed count unverified.
+- Observation leakage not audited.
+- Authors report 3–10 times greater training
+  requirements to match other SOTA agents (§6, p. 12).
+- Implementation available by contacting the author;
+  implementation not independently inspected.
+
+#### Gap implications
+
+CG1 remains unresolved.
+CG2 remains unresolved.
+CG3 remains outside the research scope.
+
+Do not claim novelty based on this record.
+Do not count this paper as a new unique discovery;
+it was previously screened as Q4-R07.
+
+#### Session follow-up (2026-12-14)
+
+- Discovery: Q4-R07, also F1-R09. Not a new unique discovery.
+- The AI-assisted inspection did not establish the evaluation networks
+  for §5.4 or the largest training network for §5.3. No additional
+  verification is claimed.
+- Classification under the approved definitions: withheld-attacker
+  evidence (B-Line versus Meander) is a policy-family shift; topology
+  families are not established; the MPNN and PPO comparisons are
+  partially controlled.
+
 ### Verification Register (as of 2026-12-14)
 
 Source discrepancies and unchecked claims in AI-assisted entries.
@@ -5912,6 +6459,20 @@ research activity.
 The E02 items are listed in E02, *Flags for later verification*, and
 remain open.
 
+#### Verification register status after the 2026-12-14 session
+
+| ID | Status | Basis |
+|---|---|---|
+| V1 | Open (reporting discrepancy); 10 million steps better supported | Researcher, E07 update |
+| V3 | Resolved: no experimental GNN comparison | Researcher, E07 update |
+| V4 | Partly resolved: same settings and budget; instances and PPO implementation differ | Researcher, E07 update |
+| V7 | Partly resolved: shared S4 training; PPO size handling not stated | Researcher, E04 update |
+| V8 | Resolved: no joint size and withheld-attacker experiment | Researcher, E02 update |
+| V9 | Resolved: no unseen sizes; DoS shift is a policy variant | AI-assisted, E06 update |
+| V10 | Resolved: no held-out networks | AI-assisted, E08 |
+| V11 | Partly resolved: unseen topology seeds; no joint test | AI-assisted, E09 |
+| V2, V5, V6 | Open | Not examined |
+
 ---
 
 ## 7. Evidence Table
@@ -5925,6 +6486,9 @@ remain open.
 | E05 | Nyberg and Johnson, Structural Generalization in Autonomous Cyber Incident Response with Message-Passing Neural Networks and Reinforcement Learning ([DOI](https://doi.org/10.1109/CSR61664.2024.10679456)); IEEE CSR 2024, pp. 282–289; PDF via NYU Libraries; [code](https://github.com/kasanari/incident-response-rl-gnn) (not audited) | 2024, published conference paper | A-graph, A-general | Modified CybORG CAGE-2; 16-host original plus six host-removal variants (10–16 hosts) | Local and global MPNNs (SR-DRL), depths 2–4, over homogeneous undirected host/router graph; factorized node and command policy | PPO (Stable Baselines 3, PyTorch Geometric) | Seven size-specific trained MLP agents; untrained MLP agents | Perfect rounds; sum average reward | MPNN trained on 13 hosts with Meander, 50-step episodes, 500,000 steps; zero-shot on 10–16 hosts with Meander and withheld B-Line, 30/50/100-step episodes, 1,000 episodes per combination; seed count unverified | Yes (G; six held-out sizes) | No (common CAGE-2 structure) | Yes (G; B-Line withheld) | G (sizes and attacker, jointly) | (Author) high variance; limited hyperparameter search; MPNNs underperform specialized MLPs; ~10× slower training; opponent-induced dynamics not addressed; simplified observations. (Researcher) no distinct families; no size-independent non-graph comparator; joint OOD results not isolated; leakage not audited; Figure 5 legend says 10 hosts vs 13 elsewhere |
 | E06 | Molina-Markham et al., Training RL Agents for Multi-Objective Network Defense Tasks ([arXiv:2505.22531](https://arxiv.org/abs/2505.22531)); arXiv v2; AI-assisted, not verified | 2025, preprint (v2, 2025-06-13) | A-general | FARLAND; evaluated on 200-host networks | None: fixed-size normalized aggregate observations; fully connected networks (policy 4 × 128, value 4 × 256); semantic actions with heuristic target selection | PPO (RLlib) | Policy trained specifically against DoS; fixed-task training; larger host-parameterized action spaces; no GNN comparison established | Goal-metric pairs (43, PDDL), including QoS | Dynamic difficulty-based curriculum including exfiltration and ransomware; 5 million training steps (Figure 5 comparison); tested on withheld single-attacker DoS; 100 evaluation episodes; seed count unverified | Unverified | Unverified | Yes (G; withheld single-attacker DoS) | G (attacker scenario only; provisional) | Optimal task selection remains open; replication code forthcoming at publication; heuristic target selection, not learned node selection; leakage not audited; no matched GNN comparison |
 | E07 | Symes Thompson, Caron, Hicks, Mavroudis, Entity-based Reinforcement Learning for Autonomous Cyber Defence ([DOI](https://doi.org/10.1145/3689933.3690835)); AutonomousCyber '24, pp. 56–67; AI-assisted, not verified | 2024, published ACM paper | A-general | YAWNING-TITAN; connected Erdős–Rényi graphs (edge probability 0.1); fixed attacker configuration | None: entity-based Transformer (RogueNet, two blocks) over node entities; adjacency not supplied; no message passing | PPO | Fixed-input MLP (Stable-Baselines3 PPO); no direct GNN comparison reported in notes | Cumulative episode reward (maximum 100) | Static and Random regimes; trained at 10, 20 or 40 nodes; 3 seeds; 36 policies; three Random-regime entity policies tested zero-shot at 10, 20 and 40 nodes, 1,000 episodes per combination | Yes (G) | No (same Erdős–Rényi family) | No (fixed attacker) | G (sizes only; provisional) | (Author) training instability; immature tooling; more complex environments, topology varieties, connectivity and within-episode changes left to future work. (Researcher, provisional) compromise status directly represented; different PPO implementations; matched conditions unverified; training-budget and standard-deviation discrepancies |
+| E08 | Dudman & Bull, Towards a Generalisable Cyber Defence Agent for Real-World Computer Networks ([arXiv:2511.09114](https://arxiv.org/abs/2511.09114)); AI-assisted, not verified | 2025, preprint | A-graph, A-general | CybORG CAGE-4 segments | Heterogeneous GNN (TERLA) | PPO | Vanilla PPO; PPO with action waiting and reward shaping; random; sleep | Not recorded | Trained and evaluated on the CAGE-4 segments; no held-out networks | No held-out sizes | No | Not stated | I (no train/test split) | (Researcher, provisional) no held-out networks; no size-independent non-graph baseline |
+| E09 | Silva, Safety-Contract Graph Multi-Agent Reinforcement Learning for Autonomous Network Security Response ([arXiv:2606.13832](https://arxiv.org/abs/2606.13832)); HTML, AI-assisted, not verified | 2026, preprint (v1) | A-graph; provisional A-general | CAGE Challenge 4 | GAT (ACD3-GAT, C-MAPPO-GAT) | MAPPO variants | IPPO; MAPPO-GAT | Constraint violation rate; downtime cost | Five training and five unseen topology seeds (§7.6); adaptive Red PPO against frozen defenders (§3.2, §8.6); separate tests | Unverified | No (seeds of one generator) | No (formal held-out Red is future work) | G, provisional (unseen topology seeds) | (Researcher, provisional) separate topology and attacker tests; held-out sizes unverified |
+| E10 | Ramamurthy & Dhir, General Autonomous Cybersecurity Defense: Learning Robust Policies for Dynamic Topologies and Diverse Attackers ([arXiv:2506.22706](https://arxiv.org/abs/2506.22706)); AI-assisted, not verified | 2025, preprint (v1) | A-graph, A-general | Modified CybORG CAGE-2 with procedural scenario generator | MPNN and Graphormer; mean pooling | PPO with optimal transport | MPNN (unequal budget); Cardiff PPO (different attacker distribution) | Episode reward | Trained across 4–1024 generated topologies; 1000-host evaluation (training size unverified); withheld-attacker tests (Table 3); separate experiments | Unverified | Not established | Yes (G; B-Line/Meander) | G (attacker) | (Author) 3–10× more training to match SOTA. (Researcher, provisional) separate experiments; unequal budgets; leakage not audited |
 
 ### Evidence provenance and verification (2026-12-14)
 
@@ -5939,6 +6503,9 @@ Applies to the master evidence rows above.
 | E05 | Yes | Targeted (key findings) |
 | E06 | Yes | Not confirmed |
 | E07 | Yes | Not confirmed |
+| E08 | Yes | Not performed |
+| E09 | Yes | Not confirmed |
+| E10 | Yes | Not confirmed |
 
 "Targeted (key findings)" means AI-assisted extraction with targeted
 researcher verification of key findings. Not every extracted statement
