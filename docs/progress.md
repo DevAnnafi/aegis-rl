@@ -506,3 +506,56 @@ None.
 ### Next assignment
 
 Awaiting permission to begin Phase 3 (Architecture). The first design question is the adjacency confound.
+
+---
+
+## 2026-12-14 to 2026-12-21 — Session 12
+
+**Phase:** 3 (System Architecture)
+
+### Assignment
+
+Assignment 1: design a policy comparison that separates the effect of the architecture from the topology information each policy receives (the adjacency confound carried from OQ-002).
+
+### Completed work
+
+- Phase 3 authorized by the researcher.
+- Design note revised over five rounds (v1–v4 and final) and accepted 2026-12-21. Saved as `docs/architecture/adjacency-confound.md` (`b7b4ca5`).
+
+### Tests and results
+
+None. No code was written and no experiments were run.
+
+### Technical decisions
+
+- **Definition:** a policy is graph-based if topology routes its computation; receiving topology as input does not make it graph-based.
+- **Conditions:** C1 Attn-NoTopo → C2 Attn-Bias → C3 GAT-Masked → C4 MPNN-Mean, each changing one factor. **Primary contrast: C2 vs C3** (routing, with equal topology information).
+- Identical inputs for topology-aware conditions: configured adjacency plus a log-degree feature that does not depend on N. Depth fixed at 3; parameters matched within ±10%.
+- Evaluation over nine cells: in-distribution, single shifts in size, family and attacker, and two joint shifts. Relabelling moved to a unit test under FR-074.
+- Statistics: training run as the unit of replication; 10 seeds; bootstrap with Holm–Bonferroni; non-significant results reported as insufficient evidence, never equivalence.
+- Fixed-size MLP excluded. Planned compute about 8.1 h at an assumed 400 steps/s.
+
+### Provenance
+
+Design note written by the researcher and reviewed by Claude. Throughput (400 steps/s) is an assumption, not a measurement.
+
+### Limitations
+
+- Training, validation and test families depend on OQ-011; attacker policies on OQ-004; the leakage audit on OQ-012.
+- Proposed requirement changes (FR-040 exception for C1, action memory in the observation, FR-074 test) are not applied.
+- With all-to-all attention, C2 can approximate C3, so a C3 win would indicate inductive bias and sample efficiency, not greater capacity.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Changing two things at once makes a comparison uninterpretable; a chain of single changes keeps each contrast clean.
+- Factors that cannot be crossed are nested; calling the design factorial was wrong.
+- The unit of replication is the training run, not the episode.
+- A rule that fixes one overlap (trees) can leave others (rings in Watts–Strogatz or 2-regular graphs).
+
+### Next assignment
+
+Assignment 2 (proposed): OQ-003 and OQ-012, the observation model and information leakage.
