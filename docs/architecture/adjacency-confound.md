@@ -175,3 +175,13 @@ Train on $\pi_A^{\text{train}}$, validate on $\pi_A^{\text{val}}$, evaluate on w
 * **FR-038–045 & FR-017 / FR-070 (Flagged for action memory):** Extending observations with the 3-dim action-memory vector changes observation contents. Valid-action masks (FR-017, FR-070) do **not** use action memory.
 * **FR-074 (Eval-time test):** Add a unit test asserting invariant value estimates and identically permuted action logits under graph permutation.
 * **Open-question dependencies:** **OQ-011** (disjoint family sets + isomorphism rejection filter), **OQ-004** (train/val/test attacker policies), and **OQ-012** (audit conditioning on *known* compromised neighbors).
+
+---
+
+## Addendum (2026-12-23): Changes from Assignment 2
+
+Assignment 2 (`docs/architecture/observation-model.md`) changes the following. Earlier sections of this note are left as accepted; where they conflict, this addendum applies.
+
+1. **Action memory moves to the shared defender wrapper.** The features in §5 item 4 are computed by a wrapper from the defender's own actions, not provided in the environment observation. This supersedes the §11 proposal to extend the observation contents under FR-038–045. The features are unchanged and remain identical across C1–C4; valid-action masks still do not use them.
+2. **The FR-040 exception is no longer needed.** The environment always supplies the configured topology; C1 simply does not use it. This supersedes the §11 FR-040 item. C1 remains the `none` level of Factor A.
+3. **Step feature added.** `step_index / H` is computed by the wrapper and broadcast identically to every node in all four conditions, because the optimal policy is non-stationary under a fixed horizon (FR-056). The per-node input vector in §5 gains this one dimension.

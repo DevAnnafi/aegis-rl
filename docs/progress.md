@@ -559,3 +559,57 @@ None.
 ### Next assignment
 
 Assignment 2 (proposed): OQ-003 and OQ-012, the observation model and information leakage.
+
+---
+
+## 2026-12-23 — Session 13
+
+**Phase:** 3 (System Architecture)
+
+### Assignment
+
+Assignment 2: choose the defender observation model (OQ-003) and audit every route by which hidden state could reach the defender (OQ-012).
+
+### Completed work
+
+- Design note revised over three rounds (v1, v2 and final) and accepted 2026-12-23. Saved as `docs/architecture/observation-model.md`.
+- Dated addendum added to `docs/architecture/adjacency-confound.md` recording the changes to Assignment 1.
+
+### Tests and results
+
+None. No code was written and no experiments were run.
+
+### Technical decisions
+
+- **OQ-003:** inspection-only observation selected, compared with noisy alerts and aggregate telemetry.
+- The environment observation (identical for every consumer) is separated from policy-side encoding and from a shared defender wrapper. Action memory and a broadcast `step_index / H` feature live in the wrapper. As a result, Assignment 1 no longer needs an FR-040 exception.
+- Inspection results reflect the state before incident dynamics (FR-054, FR-013); age 0 does not mean current.
+- Nodes are listed in order of their permuted identifiers; the rule-based baseline breaks ties with its own seed, never the environment's.
+- **OQ-012:** nine channels audited; eight closed with verification criteria, in-process timing accepted as low threat.
+- Permitted feedback: observation, mask and wrapper state only; neither the baseline nor learned policies may read the reward when choosing actions.
+
+### Provenance
+
+Design note written by the researcher and reviewed by Claude.
+
+### Limitations
+
+- Model A's partial observability depends on OQ-015: no situation was identified in which inspecting beats recovering on step cost alone.
+- Weaker per-node alert models were not evaluated.
+- The order control holds only with FR-073 permutation enabled.
+- Proposed requirement changes (FR-038–045 confirmations, a new rule against reading the reward at decision time) are not applied.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- Keep what the environment returns separate from how a policy encodes it.
+- Relabelling identifiers does not randomize list order.
+- A test that cannot fail verifies nothing.
+- Controls should match the threat: a contract test is enough where a runtime guard would protect against something impossible.
+
+### Next assignment
+
+To be set: Assignment 3 of Phase 3.
