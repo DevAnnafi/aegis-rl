@@ -613,3 +613,57 @@ None.
 ### Next assignment
 
 To be set: Assignment 3 of Phase 3.
+
+---
+
+## 2026-12-23 — Session 14
+
+**Phase:** 3 (System Architecture)
+
+### Assignment
+
+Assignment 3: specify the reward (OQ-005) and decide whether recovery costs more than a step, so that inspection has value (OQ-015).
+
+### Completed work
+
+- Design note revised over four rounds (v1, v2, v3 and final) and accepted 2026-12-23. Saved as `docs/architecture/reward-specification.md`.
+
+### Tests and results
+
+None. No code was written and no experiments were run. All numbers are hand calculations under assumed parameters, not results.
+
+### Technical decisions
+
+- Reward: per-node compromise penalty (1.0) and isolation penalty (0.6), plus a new per-action recovery cost (1.5) charged whether or not the node was compromised. Recovery bonuses rejected; no inspection or isolation action costs.
+- **OQ-015:** with the recovery cost, inspecting beats blind recovery when the chance a node is compromised is below c_R/(c_C + c_R + κ): 0.60 when a step costs nothing else, 0.375 in a busy network.
+- Six degenerate policies analysed by hand on a 4-node star; an inspect-then-recover policy beats all of them under the defaults.
+- Isolate-everything bound stated as conservative, measured against a named reference policy; passed to OQ-014 as guidance (p_ext ≲ 0.04), not a hard requirement.
+- H = 50; γ = 0.99 for training; evaluation reports undiscounted return. Reward unnormalized; held-out sizes compared against a same-N reference.
+- Per-category reward recording; per-node isolation history identified as unrecorded.
+
+### Provenance
+
+Design note written by the researcher and reviewed by Claude.
+
+### Limitations
+
+- Attacker parameters are assumptions pending OQ-004 and OQ-014; every bound must be rechecked once they are set.
+- The analysis uses a 4-node star (a test family) as an illustration, not a training graph.
+- The best strategy changes with N: hub isolation loses at N = 4 but wins at N = 20, so policies trained on small graphs may not learn it.
+- Optimal policies withhold recovery on the final step; monitored as a reward-hacking pattern.
+- Proposed requirement changes (FR-082, FR-019 wording, isolation event logging) are not applied.
+
+### Blockers
+
+None.
+
+### Lessons and concepts learned
+
+- A bound against a weak reference policy is conservative; it does not show what the best policy would do.
+- Hand estimates must show their arithmetic, or they cannot be checked.
+- Costs that make one behaviour expensive can create new edge cases (end-of-horizon withholding).
+- Parameters that look safe at training sizes can put held-out sizes in a different regime.
+
+### Next assignment
+
+To be set: Assignment 4 of Phase 3.
